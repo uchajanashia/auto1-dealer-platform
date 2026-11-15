@@ -1,0 +1,7 @@
+CREATE TABLE site_content (
+ id INTEGER PRIMARY KEY,
+ values_json MEDIUMTEXT NOT NULL,
+ revision BIGINT NOT NULL DEFAULT 1,
+ updated_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
+);
+INSERT INTO site_content(id,values_json) VALUES(1,'{}');

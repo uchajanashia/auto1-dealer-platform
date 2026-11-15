@@ -1,0 +1,259 @@
+/* Photo-led discovery cards; detail-page media keeps its existing layout. */
+.catalog .listing-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 14px;
+}
+
+.listing.is-compact {
+  min-width: 0;
+  align-self: start;
+}
+
+.listing.is-compact .vehicle-media.is-card-media {
+  aspect-ratio: 4 / 3;
+  border-radius: 7px;
+  background: #14243b;
+}
+
+.listing.is-compact .listing-photo-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 9px 10px 10px;
+  color: #fff;
+  pointer-events: none;
+  background: linear-gradient(180deg, #07111db8 0%, #07111d0a 28%, #07111d00 36%, #07111dbd 54%, #07111df5 100%);
+}
+
+.listing.is-compact .listing-overline {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  color: #fff;
+  font-size: 10.5px;
+  line-height: 1.35;
+  font-weight: 500;
+  text-shadow: 0 1px 3px #000b;
+}
+
+.listing.is-compact .listing-overline span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.listing.is-compact .listing-overline span:first-child {
+  flex-shrink: 0;
+  max-width: 48%;
+}
+
+.listing.is-compact .listing-overline span:last-child {
+  max-width: 65%;
+  text-align: right;
+}
+
+.listing.is-compact .listing-photo-summary {
+  min-width: 0;
+  padding-top: 12px;
+  text-shadow: 0 1px 3px #0008;
+}
+
+.listing.is-compact .listing-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 0;
+  margin: 0 0 4px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.listing.is-compact .listing-title a {
+  color: inherit;
+  pointer-events: auto;
+}
+
+.listing.is-compact .listing-title a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.listing.is-compact .listing-title a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.listing.is-compact .vehicle-poster:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -4px;
+}
+
+.listing.is-compact .listing-price {
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -.2px;
+  overflow-wrap: anywhere;
+}
+
+.listing.is-compact .listing-price.is-price-unknown {
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.listing.is-compact .listing-content {
+  padding-top: 7px;
+}
+
+.listing.is-compact .listing-price-type {
+  min-height: 15px;
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.listing.is-compact .listing-price-type.is-price-caution {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  font-weight: 500;
+}
+
+.listing.is-compact .listing-specs {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px 10px;
+  margin: 0 0 6px;
+}
+
+.listing.is-compact .listing-specs dt {
+  margin-bottom: 1px;
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.listing.is-compact .listing-specs dd {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.listing.is-compact .detail-link {
+  min-height: 36px;
+  gap: 6px;
+  border-top-color: #e7ebf1;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.listing.is-compact .detail-link > span {
+  font-size: 16px;
+}
+
+.listing.is-compact .is-card-media .video-play {
+  top: 6px;
+  right: 6px;
+  bottom: auto;
+  left: auto;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: #04247ce8;
+  font-size: 0;
+}
+
+.listing.is-compact .is-card-media .video-play svg {
+  width: 19px;
+  height: 19px;
+}
+
+.listing.is-compact .is-card-media:has(.video-play) .listing-overline {
+  padding-right: 43px;
+}
+
+.listing.is-compact .is-card-media .video-failed {
+  top: 56px;
+  right: 7px;
+  left: 7px;
+  z-index: 4;
+  padding: 4px 6px;
+  font-size: 10px;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.listing.is-compact .is-card-media .media-close {
+  top: 6px;
+  right: 6px;
+  z-index: 4;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--brand-blue);
+  font-size: 0;
+}
+
+.listing.is-compact .is-card-media .media-close::after {
+  content: "×";
+  font-size: 25px;
+  line-height: 1;
+}
+
+@media (min-width: 1021px) and (max-width: 1239px) {
+  .catalog .listing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 601px) and (max-width: 820px) {
+  .catalog .listing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .catalog .listing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 10px;
+  }
+  .listing.is-compact .vehicle-media.is-card-media { aspect-ratio: 5 / 4; border-radius: 6px; }
+  .listing.is-compact .listing-photo-overlay { padding: 7px 8px 8px; }
+  .listing.is-compact .listing-overline { font-size: 10px; gap: 5px; }
+  .listing.is-compact .listing-title { font-size: 13px; line-height: 1.25; margin-bottom: 4px; }
+  .listing.is-compact .listing-price { font-size: 16px; }
+  .listing.is-compact .listing-price.is-price-unknown { font-size: 13.5px; }
+  .listing.is-compact .listing-photo-summary { padding-top: 10px; }
+  .listing.is-compact .listing-specs { gap: 6px 7px; }
+  .listing.is-compact .listing-specs dt { font-size: 10px; }
+  .listing.is-compact .listing-specs dd { font-size: 12px; }
+  .listing.is-compact .listing-price-type { font-size: 10px; }
+  .listing.is-compact .detail-link { min-height: 40px; font-size: 11px; }
+}
+
+@media (max-width: 339px) {
+  .catalog .listing-grid { grid-template-columns: 1fr; }
+  .listing.is-compact .vehicle-media.is-card-media { aspect-ratio: 4 / 3; }
+  .listing.is-compact .listing-title { font-size: 15px; }
+  .listing.is-compact .listing-price { font-size: 18px; }
+}

@@ -1,0 +1,1 @@
+{"name":"@auto1/manheim-browser-bridge","private":true,"type":"module","scripts":{"test":"node --test test/*.test.mjs","build":"node check.mjs","typecheck":"node check.mjs"}}

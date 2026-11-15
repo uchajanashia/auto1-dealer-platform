@@ -1,0 +1,17 @@
+server:
+  port: 8082
+  error:
+    include-message: never
+spring:
+  application:
+    name: connector-copart
+  profiles:
+    default: standalone
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

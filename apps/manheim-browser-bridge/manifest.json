@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "AUTO1 Manheim Connection (experimental)",
+  "version": "0.3.0",
+  "minimum_chrome_version": "110",
+  "description": "Owner-initiated, temporary Manheim connection handoff. Does not import or publish vehicles.",
+  "permissions": ["webRequest", "scripting"],
+  "host_permissions": ["https://api.manheim.com/*", "https://search.manheim.com/*", "https://home.manheim.com/*"],
+  "background": {"service_worker": "worker.js", "type": "module"},
+  "content_scripts": [
+    {"matches": ["http://127.0.0.1/*"], "js": ["content.js"], "run_at": "document_start", "all_frames": false},
+    {"matches": ["https://search.manheim.com/*", "https://home.manheim.com/*"], "js": ["provider.js"], "run_at": "document_start", "all_frames": false}
+  ]
+}

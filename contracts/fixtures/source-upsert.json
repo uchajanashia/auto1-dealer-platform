@@ -1,0 +1,18 @@
+{
+  "eventId": "6be6cc54-52ba-4db4-93b4-315c69e5b4fd",
+  "eventType": "source.listing.upserted",
+  "schemaVersion": 1,
+  "occurredAt": "2026-11-05T10:00:00Z",
+  "producer": "connector-manheim",
+  "aggregateId": "manheim:fixture-scope:fixture-lot",
+  "aggregateVersion": 1,
+  "correlationId": "fixture-run-1",
+  "payload": {
+    "externalListingId": "fixture-lot",
+    "sourceAccountScope": "fixture-scope",
+    "scopeVersion": 1,
+    "title": "Synthetic test vehicle",
+    "status": "active",
+    "observedAt": "2026-11-05T10:00:00Z"
+  }
+}

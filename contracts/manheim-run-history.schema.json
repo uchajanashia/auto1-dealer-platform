@@ -1,0 +1,25 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "title":"Manheim import run history",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["items","nextCursor"],
+  "properties":{
+    "items":{"type":"array","maxItems":100,"items":{"$ref":"#/definitions/run"}},
+    "nextCursor":{"anyOf":[{"type":"null"},{"type":"string","pattern":"^[A-Za-z0-9_-]{1,200}$"}]}
+  },
+  "definitions":{
+    "run":{
+      "type":"object","additionalProperties":false,
+      "required":["id","state","seen","stored","errorCode","startedAt","completedAt"],
+      "properties":{
+        "id":{"type":"string","format":"uuid"},
+        "state":{"enum":["QUEUED","RUNNING","COMPLETED","PARTIAL","FAILED","AUTH_REQUIRED","PERMISSION_DENIED","RATE_LIMITED","INTERRUPTED","LIMIT_REACHED"]},
+        "seen":{"type":"integer","minimum":0},"stored":{"type":"integer","minimum":0},
+        "errorCode":{"enum":[null,"AUTH_REQUIRED","PERMISSION_DENIED","RATE_LIMITED","INTERRUPTED","LIMIT_REACHED","PROCESS_RESTARTED","IMPORT_FAILED","INCOMPLETE_RESPONSE","UNSTABLE_PAGINATION","UPSTREAM_UNAVAILABLE","INVALID_RESPONSE","INVALID_RESPONSE_SIZE","INVALID_RESPONSE_ENCODING","INVALID_RESPONSE_GRAPHQL","INVALID_RESPONSE_ENVELOPE","INVALID_RESPONSE_INVENTORY_JSON","INVALID_RESPONSE_INVENTORY_SHAPE","INVALID_RESPONSE_PAGE_LIMIT","INVALID_RESPONSE_RECORD","INVALID_RESPONSE_RESULT","INVALID_RESPONSE_TOTAL","INVALID_RECORD","INVALID_TOKEN","INVALID_PAGE","ENDPOINT_UNCONFIGURED","CONFIGURATION_REQUIRED","DATA_ENCODING_FAILED"]},
+        "startedAt":{"type":"string","format":"date-time"},
+        "completedAt":{"anyOf":[{"type":"null"},{"type":"string","format":"date-time"}]}
+      }
+    }
+  }
+}

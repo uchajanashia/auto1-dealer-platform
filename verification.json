@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-15",
+  "scope": "curated source snapshot; synthetic demo only",
+  "tests": {
+    "core_java": {
+      "passed": 126,
+      "failed": 0
+    },
+    "manheim_java": {
+      "passed": 87,
+      "failed": 0
+    },
+    "frontend_contracts": {
+      "passed": 56,
+      "failed": 0
+    },
+    "pages_adapter": {
+      "passed": 4,
+      "failed": 0
+    },
+    "experimental_bridge": {
+      "passed": 44,
+      "failed": 0
+    }
+  },
+  "builds": {
+    "admin": "passed",
+    "pages_typescript_and_vite": "passed",
+    "java_jars": "passed",
+    "next_webpack": "compiled and typechecked; reused dependency junction caused standalone tracing warnings"
+  },
+  "integration": "real isolated MySQL + Core + connector + synthetic loopback upstream passed",
+  "local_http": {
+    "admin": 200,
+    "storefront": 200,
+    "search": 200,
+    "published_synthetic_vehicles": 4
+  },
+  "docker_compose_config": "passed; no container startup validated",
+  "npm_audit": {
+    "root_reported_vulnerabilities": 0,
+    "contracts_reported_vulnerabilities": 0,
+    "java_dependencies": "not audited"
+  },
+  "pages_ui": "original SourceInventory and ImportRules imported unchanged; in-memory adapter only",
+  "excluded": [
+    "credentials",
+    "database contents",
+    "runtime logs",
+    "original Git history",
+    "installed dependencies",
+    "live account probes"
+  ]
+}

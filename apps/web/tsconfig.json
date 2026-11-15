@@ -1,0 +1,78 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "allowJs": true
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    ".next-year-price/types/**/*.ts",
+    ".next-year-price/dev/types/**/*.ts",
+    ".next-year-price-v2/types/**/*.ts",
+    ".next-year-price-v2/dev/types/**/*.ts",
+    ".next-full-catalog-reviewed/types/**/*.ts",
+    ".next-full-catalog-reviewed/dev/types/**/*.ts",
+    ".next-compact-cards/types/**/*.ts",
+    ".next-compact-cards/dev/types/**/*.ts",
+    ".next-compact-cards-final/types/**/*.ts",
+    ".next-compact-cards-final/dev/types/**/*.ts",
+    ".next-home-blue-nav/types/**/*.ts",
+    ".next-home-blue-nav/dev/types/**/*.ts",
+    ".next-home-polished/types/**/*.ts",
+    ".next-home-polished/dev/types/**/*.ts",
+    ".next-corner-brand/types/**/*.ts",
+    ".next-corner-brand/dev/types/**/*.ts",
+    ".next-clean-film/types/**/*.ts",
+    ".next-clean-film/dev/types/**/*.ts",
+    ".next-editorial-home/types/**/*.ts",
+    ".next-editorial-home/dev/types/**/*.ts",
+    ".next-editorial-final/types/**/*.ts",
+    ".next-editorial-final/dev/types/**/*.ts",
+    ".next-journey/types/**/*.ts",
+    ".next-journey/dev/types/**/*.ts",
+    ".next-compact-home/types/**/*.ts",
+    ".next-compact-home/dev/types/**/*.ts",
+    ".next-reasons/types/**/*.ts",
+    ".next-reasons/dev/types/**/*.ts",
+    ".next-performance-reel/types/**/*.ts",
+    ".next-performance-reel/dev/types/**/*.ts",
+    ".next-private-source/types/**/*.ts",
+    ".next-private-source/dev/types/**/*.ts",
+    ".next-site-controls/types/**/*.ts",
+    ".next-site-controls/dev/types/**/*.ts",
+    ".next-site-controls-final/types/**/*.ts",
+    ".next-site-controls-final/dev/types/**/*.ts",
+    ".next-site-controls-release/types/**/*.ts",
+    ".next-site-controls-release/dev/types/**/*.ts",
+    ".next-site-controls-ready/types/**/*.ts",
+    ".next-site-controls-ready/dev/types/**/*.ts",
+    ".next-home-lower-polish/types/**/*.ts",
+    ".next-home-lower-polish/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "title":"Staff customer enquiry",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["id","name","phone","message","listingId","listingTitle","status","note","revision","createdAt","updatedAt","email","subject"],
+  "properties":{
+    "id":{"type":"string","format":"uuid"},
+    "name":{"type":"string","minLength":1,"maxLength":100},
+    "phone":{"type":"string","pattern":"^\\+?[0-9]{7,15}$"},
+    "message":{"type":"string","maxLength":2000},
+    "email":{"type":"string","maxLength":254},
+    "subject":{"type":"string","maxLength":200},
+    "listingId":{"type":["string","null"],"format":"uuid"},
+    "listingTitle":{"type":["string","null"],"maxLength":200},
+    "status":{"enum":["NEW","CONTACTED","CLOSED"]},
+    "note":{"type":"string","maxLength":4000},
+    "revision":{"type":"integer","minimum":1},
+    "createdAt":{"type":"string","format":"date-time"},
+    "updatedAt":{"type":"string","format":"date-time"}
+  }
+}

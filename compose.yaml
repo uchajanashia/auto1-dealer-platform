@@ -1,0 +1,306 @@
+name: auto1-local
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  mysql:
+    image: mysql:8.4.7
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      CORE_DB_PASSWORD: ${CORE_DB_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      MANHEIM_DB_PASSWORD: ${MANHEIM_DB_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      COPART_DB_PASSWORD: ${COPART_DB_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      IAA_DB_PASSWORD: ${IAA_DB_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      ANALYTICS_DB_PASSWORD: ${ANALYTICS_DB_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./infra/mysql/01-databases.sh:/docker-entrypoint-initdb.d/01-databases.sh:ro
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$$MYSQL_ROOT_PASSWORD" mysql --protocol=tcp -h 127.0.0.1 -uroot -e "SELECT 1" >/dev/null 2>&1']
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+    mem_limit: 1g
+    logging: *logging
+
+  rabbitmq:
+    image: rabbitmq:4.2.0-management
+    environment:
+      RABBITMQ_DEFAULT_USER: bootstrap
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_ADMIN_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    networks: [data]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    mem_limit: 768m
+    logging: *logging
+
+  broker-init:
+    image: python:3.12.12-alpine
+    command: ["python", "/bootstrap.py"]
+    environment:
+      RABBITMQ_ADMIN_PASSWORD: ${RABBITMQ_ADMIN_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      CORE_BROKER_PASSWORD: ${CORE_BROKER_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      MANHEIM_BROKER_PASSWORD: ${MANHEIM_BROKER_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      COPART_BROKER_PASSWORD: ${COPART_BROKER_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      IAA_BROKER_PASSWORD: ${IAA_BROKER_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      ANALYTICS_BROKER_PASSWORD: ${ANALYTICS_BROKER_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+    volumes:
+      - ./infra/rabbitmq/bootstrap.py:/bootstrap.py:ro
+    networks: [data]
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    restart: "no"
+    mem_limit: 128m
+    logging: *logging
+
+  core-api:
+    profiles: [apps]
+    build:
+      context: .
+      dockerfile: infra/docker/java.Dockerfile
+      args:
+        MODULE: core-api
+    environment:
+      SPRING_PROFILES_ACTIVE: infrastructure
+      SERVER_PORT: "8080"
+      DATABASE_URL: jdbc:mysql://mysql:3306/auto1_core?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&forceConnectionTimeZoneToSession=true
+      DATABASE_USERNAME: auto1_core
+      DATABASE_PASSWORD: ${CORE_DB_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      AUTO1_BOOTSTRAP_USERNAME: ${AUTO1_BOOTSTRAP_USERNAME:-}
+      AUTO1_BOOTSTRAP_PASSWORD: ${AUTO1_BOOTSTRAP_PASSWORD:-}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+      RABBITMQ_USERNAME: auto1_core
+      RABBITMQ_PASSWORD: ${CORE_BROKER_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      SPRING_RABBITMQ_VIRTUAL_HOST: auto1
+      MANHEIM_CONNECTOR_URL: ${MANHEIM_CONNECTOR_URL:-}
+      MANHEIM_SERVICE_KEY: ${MANHEIM_SERVICE_KEY:-}
+      MANHEIM_ALLOW_INSECURE_INTERNAL: "true"
+      MANHEIM_BROWSER_RECONNECT_ENABLED: ${MANHEIM_BROWSER_RECONNECT_ENABLED:-false}
+      MANHEIM_POLL_MAX_BATCHES: ${MANHEIM_POLL_MAX_BATCHES:-50}
+      MANHEIM_POLL_BUDGET_MS: ${MANHEIM_POLL_BUDGET_MS:-10000}
+      MEDIA_DIRECTORY: /data/media
+    volumes:
+      - core-media:/data/media
+    networks: [data, app]
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      broker-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "java", "-cp", "/opt/healthcheck", "Healthcheck", "http://127.0.0.1:8080/actuator/health"]
+      interval: 20s
+      timeout: 8s
+      retries: 12
+      start_period: 60s
+    mem_limit: 512m
+    logging: *logging
+
+  connector-manheim:
+    profiles: [apps]
+    build:
+      context: .
+      dockerfile: infra/docker/java.Dockerfile
+      args:
+        MODULE: connector-manheim
+    environment:
+      SPRING_PROFILES_ACTIVE: infrastructure
+      SERVER_PORT: "8081"
+      MANHEIM_SERVICE_KEY: ${MANHEIM_SERVICE_KEY:-}
+      MANHEIM_TOKEN_KEY_BASE64: ${MANHEIM_TOKEN_KEY_BASE64:-}
+      MANHEIM_SEARCH_ID: ${MANHEIM_SEARCH_ID:-}
+      MANHEIM_API_MODE: ${MANHEIM_API_MODE:-legacy}
+      MANHEIM_BFF_APP_CODE: ${MANHEIM_BFF_APP_CODE:-}
+      MANHEIM_PAGE_SIZE: ${MANHEIM_PAGE_SIZE:-100}
+      MANHEIM_MAX_PAGES: ${MANHEIM_MAX_PAGES:-1000}
+      MANHEIM_FETCH_CONCURRENCY: ${MANHEIM_FETCH_CONCURRENCY:-2}
+      MANHEIM_OAUTH_CLIENT_ID: ${MANHEIM_OAUTH_CLIENT_ID:-}
+      MANHEIM_OAUTH_CLIENT_SECRET: ${MANHEIM_OAUTH_CLIENT_SECRET:-}
+      MANHEIM_OAUTH_SCOPE: ${MANHEIM_OAUTH_SCOPE:-}
+      DATABASE_URL: jdbc:mysql://mysql:3306/auto1_manheim?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&forceConnectionTimeZoneToSession=true&rewriteBatchedStatements=true
+      DATABASE_USERNAME: auto1_manheim
+      DATABASE_PASSWORD: ${MANHEIM_DB_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+      RABBITMQ_USERNAME: auto1_manheim
+      RABBITMQ_PASSWORD: ${MANHEIM_BROKER_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      SPRING_RABBITMQ_VIRTUAL_HOST: auto1
+    networks: [data, app]
+    depends_on:
+      mysql:
+        condition: service_healthy
+      broker-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "java", "-cp", "/opt/healthcheck", "Healthcheck", "http://127.0.0.1:8081/actuator/health"]
+      interval: 20s
+      timeout: 8s
+      retries: 12
+      start_period: 60s
+    mem_limit: 512m
+    logging: *logging
+
+  connector-copart:
+    profiles: [apps]
+    build:
+      context: .
+      dockerfile: infra/docker/java.Dockerfile
+      args:
+        MODULE: connector-copart
+    environment:
+      SPRING_PROFILES_ACTIVE: infrastructure
+      SERVER_PORT: "8082"
+      DATABASE_URL: jdbc:mysql://mysql:3306/auto1_copart?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&forceConnectionTimeZoneToSession=true
+      DATABASE_USERNAME: auto1_copart
+      DATABASE_PASSWORD: ${COPART_DB_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+      RABBITMQ_USERNAME: auto1_copart
+      RABBITMQ_PASSWORD: ${COPART_BROKER_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      SPRING_RABBITMQ_VIRTUAL_HOST: auto1
+    networks: [data, app]
+    depends_on:
+      mysql:
+        condition: service_healthy
+      broker-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "java", "-cp", "/opt/healthcheck", "Healthcheck", "http://127.0.0.1:8082/actuator/health"]
+      interval: 20s
+      timeout: 8s
+      retries: 12
+      start_period: 60s
+    mem_limit: 512m
+    logging: *logging
+
+  connector-iaa:
+    profiles: [apps]
+    build:
+      context: .
+      dockerfile: infra/docker/java.Dockerfile
+      args:
+        MODULE: connector-iaa
+    environment:
+      SPRING_PROFILES_ACTIVE: infrastructure
+      SERVER_PORT: "8083"
+      DATABASE_URL: jdbc:mysql://mysql:3306/auto1_iaa?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&forceConnectionTimeZoneToSession=true
+      DATABASE_USERNAME: auto1_iaa
+      DATABASE_PASSWORD: ${IAA_DB_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+      RABBITMQ_USERNAME: auto1_iaa
+      RABBITMQ_PASSWORD: ${IAA_BROKER_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      SPRING_RABBITMQ_VIRTUAL_HOST: auto1
+    networks: [data, app]
+    depends_on:
+      mysql:
+        condition: service_healthy
+      broker-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "java", "-cp", "/opt/healthcheck", "Healthcheck", "http://127.0.0.1:8083/actuator/health"]
+      interval: 20s
+      timeout: 8s
+      retries: 12
+      start_period: 60s
+    mem_limit: 512m
+    logging: *logging
+
+  analytics:
+    profiles: [apps]
+    build:
+      context: .
+      dockerfile: infra/docker/java.Dockerfile
+      args:
+        MODULE: analytics
+    environment:
+      SPRING_PROFILES_ACTIVE: infrastructure
+      SERVER_PORT: "8084"
+      DATABASE_URL: jdbc:mysql://mysql:3306/auto1_analytics?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&forceConnectionTimeZoneToSession=true
+      DATABASE_USERNAME: auto1_analytics
+      DATABASE_PASSWORD: ${ANALYTICS_DB_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+      RABBITMQ_USERNAME: auto1_analytics
+      RABBITMQ_PASSWORD: ${ANALYTICS_BROKER_PASSWORD:?Generate .env using infra/new-local-env.ps1}
+      SPRING_RABBITMQ_VIRTUAL_HOST: auto1
+    networks: [data, app]
+    depends_on:
+      mysql:
+        condition: service_healthy
+      broker-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "java", "-cp", "/opt/healthcheck", "Healthcheck", "http://127.0.0.1:8084/actuator/health"]
+      interval: 20s
+      timeout: 8s
+      retries: 12
+      start_period: 60s
+    mem_limit: 512m
+    logging: *logging
+
+  web:
+    profiles: [apps]
+    build:
+      context: .
+      dockerfile: infra/docker/web.Dockerfile
+    environment:
+      CORE_API_URL: http://core-api:8080
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks: [app]
+    depends_on:
+      core-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    mem_limit: 512m
+    logging: *logging
+
+  admin:
+    profiles: [apps]
+    build:
+      context: .
+      dockerfile: infra/docker/admin.Dockerfile
+    ports:
+      - "127.0.0.1:5173:80"
+    networks: [app]
+    depends_on:
+      core-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    mem_limit: 128m
+    logging: *logging
+
+networks:
+  data:
+    internal: true
+  app: {}
+
+volumes:
+  core-media: {}
+  mysql-data: {}
+  rabbitmq-data: {}
+

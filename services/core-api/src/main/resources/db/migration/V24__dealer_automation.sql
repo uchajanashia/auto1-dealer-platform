@@ -1,0 +1,14 @@
+ALTER TABLE inventory_rule ADD COLUMN conditions JSON NULL;
+ALTER TABLE inventory_rule ADD COLUMN affected_count BIGINT NOT NULL DEFAULT 0;
+ALTER TABLE inventory_rule ADD COLUMN last_affected BIGINT NOT NULL DEFAULT 0;
+ALTER TABLE inventory_rule ADD COLUMN last_error VARCHAR(80) NULL;
+UPDATE inventory_rule SET affected_count=published_count;
+ALTER TABLE source_projection ADD COLUMN automation_price DECIMAL(14,2) NULL;
+ALTER TABLE source_projection ADD COLUMN automation_currency VARCHAR(3) NULL;
+ALTER TABLE source_projection ADD COLUMN automation_mileage BIGINT NULL;
+ALTER TABLE source_projection ADD COLUMN automation_fuel VARCHAR(80) NULL;
+ALTER TABLE source_projection ADD COLUMN automation_transmission VARCHAR(80) NULL;
+ALTER TABLE source_projection ADD COLUMN automation_location VARCHAR(200) NULL;
+ALTER TABLE source_projection ADD COLUMN automation_vin VARCHAR(80) NULL;
+ALTER TABLE source_projection ADD COLUMN automation_ready BOOLEAN NOT NULL DEFAULT FALSE;
+CREATE INDEX source_automation_vin ON source_projection(automation_vin,source,id);

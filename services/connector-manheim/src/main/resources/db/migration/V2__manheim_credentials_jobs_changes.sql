@@ -1,0 +1,19 @@
+CREATE TABLE manheim_control (
+ id INTEGER PRIMARY KEY,
+ state VARCHAR(40) NOT NULL DEFAULT 'UNCONFIGURED',
+ credential_ciphertext TEXT NULL,
+ credential_version BIGINT NOT NULL DEFAULT 0,
+ last_validated_at TIMESTAMP(6) NULL
+);
+INSERT INTO manheim_control(id,state) VALUES(1,'UNCONFIGURED');
+ALTER TABLE sync_run ADD COLUMN seen BIGINT NOT NULL DEFAULT 0;
+ALTER TABLE sync_run ADD COLUMN stored_count BIGINT NOT NULL DEFAULT 0;
+ALTER TABLE sync_run ADD COLUMN error_code VARCHAR(50) NULL;
+CREATE TABLE source_change (
+ sequence_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+ event_id CHAR(36) NOT NULL UNIQUE,
+ source_id VARCHAR(200) NOT NULL,
+ revision BIGINT NOT NULL,
+ normalized_data JSON NOT NULL,
+ created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
+);

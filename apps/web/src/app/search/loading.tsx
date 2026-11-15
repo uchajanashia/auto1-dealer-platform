@@ -1,0 +1,1 @@
+export default function Loading(){return <div className="container catalog-loading" role="status"><span className="loading-line"/><h1>ავტომობილებს ვეძებთ…</h1><p>შენი ძიების პირობები შენარჩუნებულია.</p></div>;}

@@ -1,0 +1,17 @@
+node_modules/
+.tools/
+.env
+.env.*
+!.env.example
+target/
+dist/
+.next*/
+*.tsbuildinfo
+*.log
+*.sqlite*
+*.db
+*.pem
+*.key
+quality/results/
+.DS_Store
+Thumbs.db

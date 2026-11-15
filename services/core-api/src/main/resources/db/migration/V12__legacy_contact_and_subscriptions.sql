@@ -1,0 +1,9 @@
+ALTER TABLE customer_enquiry ADD COLUMN email VARCHAR(254) NOT NULL DEFAULT '';
+ALTER TABLE customer_enquiry ADD COLUMN subject VARCHAR(200) NOT NULL DEFAULT '';
+CREATE TABLE newsletter_request (
+ id CHAR(36) PRIMARY KEY,
+ email VARCHAR(254) NOT NULL UNIQUE,
+ status VARCHAR(16) NOT NULL DEFAULT 'PENDING',
+ created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+ INDEX newsletter_created(created_at,id)
+);

@@ -1,0 +1,346 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://auto1.ge/contracts/source-event.v1.json",
+  "title": "Source inventory event v1 - implementation target",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId",
+    "eventType",
+    "schemaVersion",
+    "occurredAt",
+    "producer",
+    "aggregateId",
+    "aggregateVersion",
+    "correlationId",
+    "payload"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "eventType": {
+      "enum": [
+        "source.listing.upserted",
+        "source.listing.removed"
+      ]
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "producer": {
+      "enum": [
+        "connector-manheim",
+        "connector-copart",
+        "connector-iaa"
+      ]
+    },
+    "aggregateId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aggregateVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "externalListingId",
+        "sourceAccountScope",
+        "scopeVersion"
+      ],
+      "properties": {
+        "externalListingId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceAccountScope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scopeVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "active",
+            "unknown",
+            "sold",
+            "removed",
+            "withdrawn"
+          ]
+        },
+        "observedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reason": {
+          "enum": [
+            "explicit_sold",
+            "explicit_removed",
+            "explicit_withdrawn",
+            "verified_absence"
+          ]
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "runId",
+            "kind"
+          ],
+          "properties": {
+            "runId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "enum": [
+                "source_explicit",
+                "reconciled_absence"
+              ]
+            },
+            "complete": {
+              "type": "boolean"
+            },
+            "consecutiveCompleteMisses": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "gracePeriodElapsed": {
+              "type": "boolean"
+            },
+            "scopeUnchanged": {
+              "type": "boolean"
+            },
+            "detailRechecked": {
+              "type": "boolean"
+            }
+          }
+        },
+        "specifications": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "vin": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[A-HJ-NPR-Z0-9]{11,17}$"
+            },
+            "engine": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 160
+            },
+            "engineDisplacement": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 60
+            },
+            "exteriorColor": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 80
+            },
+            "interiorColor": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 80
+            },
+            "condition": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 500
+            },
+            "conditionGrade": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 40
+            },
+            "driveType": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 40
+            },
+            "cylinders": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 24
+            },
+            "doors": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 10
+            },
+            "features": {
+              "type": "array",
+              "maxItems": 60,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              }
+            }
+          }
+        },
+        "priceType": {
+          "enum": [
+            "UNKNOWN",
+            "FIXED",
+            "BUY_NOW",
+            "CURRENT_BID",
+            "ESTIMATE"
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "const": "source.listing.upserted"
+          }
+        },
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "required": [
+              "title",
+              "status",
+              "observedAt"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "const": "source.listing.removed"
+          }
+        },
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "required": [
+              "reason",
+              "evidence"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "payload": {
+            "required": [
+              "reason"
+            ],
+            "properties": {
+              "reason": {
+                "const": "verified_absence"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "properties": {
+              "evidence": {
+                "required": [
+                  "complete",
+                  "consecutiveCompleteMisses",
+                  "gracePeriodElapsed",
+                  "scopeUnchanged",
+                  "detailRechecked"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "reconciled_absence"
+                  },
+                  "complete": {
+                    "const": true
+                  },
+                  "consecutiveCompleteMisses": {
+                    "type": "integer",
+                    "minimum": 2
+                  },
+                  "gracePeriodElapsed": {
+                    "const": true
+                  },
+                  "scopeUnchanged": {
+                    "const": true
+                  },
+                  "detailRechecked": {
+                    "const": true
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    }
+  ]
+}

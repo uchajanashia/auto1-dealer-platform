@@ -1,0 +1,17 @@
+server:
+  port: 8083
+  error:
+    include-message: never
+spring:
+  application:
+    name: connector-iaa
+  profiles:
+    default: standalone
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

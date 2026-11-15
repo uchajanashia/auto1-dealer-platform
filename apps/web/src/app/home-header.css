@@ -1,0 +1,46 @@
+/* Shared brand accents and a homepage-only video-to-content navigation handoff. */
+body > .header .nav-catalog{border-bottom:0;font-weight:600;white-space:nowrap}
+.header .nav-catalog span{transition:color .24s ease}
+body:has(.home-experience) > .header{
+  transition:background-color .28s ease,color .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+body:has(.home-experience) > .header .desktop-navigation a:hover{background:transparent;color:#c8dbff}
+body:has(.home-experience) > .header[data-home-surface="solid"]{
+  background:rgb(250 252 255 / 98%);color:#18263d;border-bottom-color:#dce4f0;
+  box-shadow:0 4px 24px #04247c0b;
+}
+body:has(.home-experience) > .header[data-home-surface="solid"] .desktop-navigation a{color:#233753}
+body:has(.home-experience) > .header[data-home-surface="solid"] .desktop-navigation a:hover{color:#04247c;background:transparent}
+body:has(.home-experience) > .header[data-home-surface="solid"] .header-phone{border-left-color:#dce4f0}
+body:has(.home-experience) > .header .header-menu summary{color:inherit}
+body:has(.home-experience) > .header .header-menu nav{background:#fff;color:#18263d;box-shadow:0 12px 32px #04247c22}
+/* Six Georgian navigation labels need a menu before the tablet layout gets tight. */
+@media(max-width:1100px){
+  body > .header .desktop-navigation{display:none}
+  .header .header-menu{display:block;margin-left:auto;position:relative}
+  .header .header-menu summary{cursor:pointer;display:flex;align-items:center;gap:16px;min-height:44px;list-style:none;font-size:14px}
+  .header .header-menu summary::-webkit-details-marker{display:none}
+  .header .header-menu summary>span{font-size:22px}
+  body > .header .header-menu nav{display:grid;position:absolute;right:0;top:calc(100% + 14px);width:250px;max-width:calc(100vw - 32px);margin:0;padding:14px 22px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 25px #0b254015;color:var(--ink);gap:0}
+  body > .header .header-menu nav a,body > .header .header-menu nav a:last-child,body > .header .header-menu nav a:nth-child(2){display:flex;min-height:48px;font-size:15px;color:var(--ink)}
+}
+@media(max-width:560px){
+  body:has(.home-experience) > .header[data-home-surface="solid"] .header-phone{background:#eaf0fa;color:#04247c}
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.home-experience) > .header,body:has(.home-experience) > .header .brandmark,.header .nav-catalog span{transition:none}
+}
+
+/* A permanent corner signature and understated navigation. */
+body > .header .logo{width:190px;max-height:68px;filter:none}
+body > .header .brandmark{opacity:1;visibility:visible;pointer-events:auto}
+body > .header .desktop-navigation{gap:18px}
+body > .header .desktop-navigation .nav-catalog,
+body:has(.home-experience) > .header .desktop-navigation .nav-catalog,
+body:has(.home-experience) > .header[data-home-surface="solid"] .desktop-navigation .nav-catalog{min-height:44px;padding:8px 17px;gap:14px;border:0;border-radius:24px;background:#d90032;color:#fff;font-weight:600;box-shadow:0 3px 12px #64001b14}
+body > .header .nav-catalog>span{font:20px/1 Arial}
+body > .header .desktop-navigation .nav-catalog:hover,
+body:has(.home-experience) > .header .desktop-navigation .nav-catalog:hover{background:#b8002a;color:#fff}
+body > .header .header-menu nav .nav-catalog{justify-content:space-between;color:#c6002e!important;font-weight:600}
+@media(max-width:760px){body > .header .logo{width:164px;max-height:58px}}
+@media(max-width:380px){body > .header .logo{width:140px;max-height:52px}.header-menu summary{gap:10px}}

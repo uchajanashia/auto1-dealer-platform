@@ -1,0 +1,23 @@
+{
+  "name": "auto1-platform",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev:web": "npm run dev --workspace=@auto1/web",
+    "dev:admin": "npm run dev --workspace=@auto1/admin",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "demo:build": "tsc --noEmit -p apps/admin/tsconfig.demo.json && vite build --config apps/admin/vite.demo.config.ts",
+    "demo:dev": "vite --config apps/admin/vite.demo.config.ts",
+    "demo:full": "node quality/demo-preview.mjs",
+    "test:demo": "node --test quality/pages-demo.test.mjs",
+    "test:frontend": "node --test apps/admin/test/*.test.mjs apps/web/test/*.test.mjs quality/vehicle-pricing.test.mjs quality/crm-export.test.mjs contracts/tests/*.test.mjs",
+    "test:contracts": "npm --prefix contracts test"
+  }
+}

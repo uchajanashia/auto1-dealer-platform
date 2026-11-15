@@ -1,0 +1,148 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://auto1.ge/contracts/catalog.v1.json",
+  "title": "Public catalog v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items",
+    "total"
+  ],
+  "properties": {
+    "page": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "items": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "price",
+          "currency",
+          "imageUrl",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "price": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,2})?$"
+          },
+          "currency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[A-Z]{3}$"
+          },
+          "imageUrl": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string",
+                "pattern": "^https?://",
+                "format": "uri"
+              },
+              {
+                "type": "string",
+                "pattern": "^/api/v1/media/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+              }
+            ]
+          },
+          "make": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1900,
+            "maximum": 2100
+          },
+          "mileageKm": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "fuelType": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "transmission": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "driveType": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "videoUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2048,
+            "format": "uri",
+            "pattern": "^[hH][tT][tT][pP][sS]?://[^/?#@]+/[^?#]*\\.([mM][pP]4|[wW][eE][bB][mM])([?#].*)?$"
+          },
+          "status": {
+            "const": "published"
+          },
+          "priceType": {
+            "enum": [
+              "UNKNOWN",
+              "FIXED",
+              "BUY_NOW",
+              "CURRENT_BID",
+              "ESTIMATE"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

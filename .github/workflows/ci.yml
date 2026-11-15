@@ -1,0 +1,81 @@
+name: Application checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  frontend:
+    name: Node 24 · application and preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            contracts/package-lock.json
+      - name: Install locked application and contract dependencies
+        run: |
+          npm ci
+          npm --prefix contracts ci
+      - name: Test frontend helpers and API contracts
+        run: npm run test:frontend
+      - name: Test experimental bridge protocol
+        run: npm run test --workspace=@auto1/manheim-browser-bridge
+      - name: Test synthetic preview boundaries
+        run: npm run test:demo
+      - name: Build original admin
+        run: npm run build --workspace=@auto1/admin
+      - name: Type-check and build Pages preview
+        run: npm run demo:build
+      - name: Build original Next.js storefront
+        run: npm run build --workspace=@auto1/web -- --webpack
+
+  backend:
+    name: Java 21 · Core and Manheim
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Java
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: |
+            pom.xml
+            services/*/pom.xml
+            .mvn/wrapper/maven-wrapper.properties
+      - name: Test and package Core and connector
+        run: bash ./mvnw -B -ntp -pl services/core-api,services/connector-manheim -am verify
+
+# This workflow does not deploy Pages, contact an auction account, or run the
+# native MySQL fixture bundle. See README.md for the separately verified local
+# full-stack integration runner. Hosted CI results begin after publication.

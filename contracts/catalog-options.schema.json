@@ -1,0 +1,10 @@
+{
+ "$schema":"http://json-schema.org/draft-07/schema#","title":"Published catalog filter options","type":"object","additionalProperties":false,
+ "required":["makes","currencies","fuelTypes","transmissions","locations","sources","truncated"],
+ "properties":{
+  "makes":{"type":"array","maxItems":5000,"items":{"type":"object","additionalProperties":false,"required":["name","models"],"properties":{"name":{"type":"string","minLength":1,"maxLength":80},"models":{"type":"array","maxItems":5000,"items":{"type":"string","minLength":1,"maxLength":80}}}}},
+  "currencies":{"type":"array","maxItems":200,"items":{"type":"string","pattern":"^[A-Z]{3}$"}},
+  "fuelTypes":{"$ref":"#/definitions/choices"},"transmissions":{"$ref":"#/definitions/choices"},"locations":{"type":"array","maxItems":5000,"items":{"type":"string","minLength":1,"maxLength":120}},"driveTypes":{"$ref":"#/definitions/choices"},
+  "sources":{"type":"array","maxItems":200,"items":{"enum":["manual","manheim","copart","iaa"]}},"truncated":{"type":"boolean"}
+ },"definitions":{"choices":{"type":"array","maxItems":200,"items":{"type":"string","minLength":1,"maxLength":120}}}
+}

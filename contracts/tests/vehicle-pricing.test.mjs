@@ -1,0 +1,16 @@
+import {readFileSync} from 'node:fs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import Ajv from 'ajv';
+import addFormats from 'ajv-formats';
+const json=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
+const ajv=new Ajv({allErrors:true,strictRequired:false});addFormats(ajv);
+const listing=ajv.compile(json('../admin-listing.schema.json')),event=ajv.compile(json('../source-event.schema.json')),catalog=ajv.compile(json('../catalog.schema.json'));
+const specifications={vin:'1HGCM82633A004352',engine:'2.0L fixture',engineDisplacement:'2.0L',exteriorColor:'Blue',interiorColor:'Black',doors:4,cylinders:4,condition:'Inspection required',conditionGrade:'4.2',driveType:'FWD',features:['Fixture feature']};
+const pricing={sourcePrice:'100.05',currency:'USD',markupFixed:'0.10',markupPercent:'2.50',inlandTransport:'100.00',oceanTransport:'200.00',insurance:'10.00',customs:'50.00',otherFees:'0.00',confirmed:true,route:'Synthetic route',notes:'Synthetic public quote'};
+const value={id:'fixture',title:'Fixture',make:'Toyota',model:'Camry',year:2020,price:'100.05',currency:'USD',mileageKm:0,fuelType:'Petrol',transmission:'Automatic',location:'Tbilisi',description:'',imageUrl:null,status:'PUBLISHED',revision:1,specifications,pricing,priceType:'BUY_NOW',updatedAt:'2026-11-08T10:00:00Z'};
+test('admin vehicle specification and decimal pricing contract accepts complete and unknown fields',()=>{assert(listing(value),JSON.stringify(listing.errors));assert(listing({...value,specifications:null,pricing:null,priceType:'UNKNOWN'}));});
+test('pricing contract rejects floating amounts, negatives, excess precision, percent and private provider fields',()=>{for(const patch of [{sourcePrice:100.05},{customs:'-1'},{insurance:'0.001'},{markupPercent:'100.01'},{providerBaseRate:'100'},{accessToken:'private'},{roleAdjustment:'private'}])assert.equal(listing({...value,pricing:{...pricing,...patch}}),false,JSON.stringify(patch));});
+test('specifications enforce verified field bounds and reject private metadata',()=>{for(const patch of [{vin:'INVALID'},{vin:'1HGCM82633A00435Q'},{engine:'x'.repeat(161)},{doors:11},{cylinders:25},{features:['duplicate','duplicate']},{features:['x'.repeat(121)]},{sourceAccountScope:'private'}])assert.equal(listing({...value,specifications:{...specifications,...patch}}),false,JSON.stringify(patch));});
+test('source event accepts optional specifications and price type without pricing or credentials',()=>{const source=json('../fixtures/source-upsert.json');source.payload.specifications=specifications;source.payload.priceType='BUY_NOW';assert(event(source),JSON.stringify(event.errors));for(const patch of [{pricing},{cookie:'private'},{accessToken:'private'},{priceType:'FINAL_BID'}])assert.equal(event({...source,payload:{...source.payload,...patch}}),false);});
+test('catalog exposes price semantics but never staff pricing, source scope or unapproved details',()=>{const item={id:'fixture',title:'Fixture',price:'100.05',currency:'USD',imageUrl:null,status:'published',priceType:'CURRENT_BID'};assert(catalog({items:[item],total:1}));for(const patch of [{pricing},{specifications},{sourceAccountScope:'private'},{dealerOverrides:{price:true}},{priceType:'FINAL_BID'}])assert.equal(catalog({items:[{...item,...patch}],total:1}),false);});

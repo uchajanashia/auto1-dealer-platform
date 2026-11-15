@@ -1,0 +1,1939 @@
+[
+  {
+    "key": "positioning",
+    "label": "კომპანიის მთავარი აღწერა",
+    "group": "მთავარი ბანერი",
+    "kind": "text",
+    "maxLength": 200,
+    "value": "დაუზიანებელი ავტომობილების პირველი აუქციონი საქართველოში",
+    "pages": [
+      "home",
+      "general"
+    ],
+    "hint": "საიტის ქვედა ნაწილსა და საერთო აღწერაშიც გამოიყენება."
+  },
+  {
+    "key": "home.title",
+    "label": "მთავარი სათაური",
+    "group": "მთავარი ბანერი",
+    "kind": "text",
+    "maxLength": 140,
+    "value": "შენი გზა.\nშენი ავტომობილი.",
+    "pages": [
+      "home"
+    ],
+    "hint": "პირველ ვიდეოზე გამოსაჩენი სათაური."
+  },
+  {
+    "key": "why_us",
+    "label": "სექციის სათაური",
+    "group": "რატომ AUTO1",
+    "kind": "text",
+    "maxLength": 2000,
+    "value": "რატომ AUTO1?",
+    "pages": [
+      "home",
+      "about",
+      "services",
+      "contact"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "trusted_group",
+    "label": "მოკლე წარწერა",
+    "group": "რატომ AUTO1",
+    "kind": "text",
+    "maxLength": 2000,
+    "value": "სანდო გუნდი",
+    "pages": [
+      "home",
+      "about",
+      "services",
+      "contact"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "why_us_i1_text",
+    "label": "გუნდის აღწერა",
+    "group": "რატომ AUTO1",
+    "kind": "text",
+    "maxLength": 2000,
+    "value": "ჩვენი გამოცდილი გუნდი დაგეხმარებათ შეარჩიოთ სწორი ავტომობილი და დაზოგოთ დრო და თანხა.",
+    "pages": [
+      "home",
+      "about",
+      "services",
+      "contact"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "why_us_i1_title",
+    "label": "პირველი უპირატესობა",
+    "group": "რატომ AUTO1",
+    "kind": "text",
+    "maxLength": 2000,
+    "value": "გამოცდილი გუნდი",
+    "pages": [
+      "home",
+      "about",
+      "services",
+      "contact"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "why_us_i2_title",
+    "label": "მეორე უპირატესობა",
+    "group": "რატომ AUTO1",
+    "kind": "text",
+    "maxLength": 2000,
+    "value": "მოთხოვნებზე მორგებული",
+    "pages": [
+      "home",
+      "about",
+      "services",
+      "contact"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "why_us_i3_title",
+    "label": "მესამე უპირატესობა",
+    "group": "რატომ AUTO1",
+    "kind": "text",
+    "maxLength": 2000,
+    "value": "გამჭვირვალე თანამშრომლობა",
+    "pages": [
+      "home",
+      "about",
+      "services",
+      "contact"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "buy_dream_car",
+    "label": "სექციის სათაური",
+    "group": "შეძენის ეტაპები",
+    "kind": "text",
+    "maxLength": 2000,
+    "value": "შეიძინე შენი ოცნების ავტომობილი",
+    "pages": [
+      "home",
+      "services"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "buy_dream_car_descr",
+    "label": "შესავალი",
+    "group": "შეძენის ეტაპები",
+    "kind": "text",
+    "maxLength": 2000,
+    "value": "შეიძინე შენი ოცნების ავტომობილი შენთვის მისაღებ და ხელსაყრელ ფასში.",
+    "pages": [
+      "home",
+      "services"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "buy_dream_car_i1",
+    "label": "პირველი ეტაპი",
+    "group": "პირველი ეტაპი",
+    "kind": "text",
+    "maxLength": 2000,
+    "value": "მოიძიე ავტომობილი",
+    "pages": [
+      "home",
+      "services"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "buy_dream_car_i1_descr",
+    "label": "პირველი ეტაპის აღწერა",
+    "group": "პირველი ეტაპი",
+    "kind": "text",
+    "maxLength": 2000,
+    "value": "მოძებნე შენთვის სასურველი ავტომობილი ჩვენს ვებ-გვერდზე.",
+    "pages": [
+      "home",
+      "services"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "buy_dream_car_i2",
+    "label": "მეორე ეტაპი",
+    "group": "მეორე ეტაპი",
+    "kind": "text",
+    "maxLength": 2000,
+    "value": "შეადარე ფასები",
+    "pages": [
+      "home",
+      "services"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "buy_dream_car_i2_descr",
+    "label": "მეორე ეტაპის აღწერა",
+    "group": "მეორე ეტაპი",
+    "kind": "text",
+    "maxLength": 2000,
+    "value": "რა ღირს ავტომობილი საქართველოს ბაზარზე? ჩვენ მას უფრო ხელსაყრელ ფასში შემოგთავაზებთ.",
+    "pages": [
+      "home",
+      "services"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "buy_dream_car_i3",
+    "label": "მესამე ეტაპი",
+    "group": "მესამე ეტაპი",
+    "kind": "text",
+    "maxLength": 2000,
+    "value": "გაიარე კონსულტაცია",
+    "pages": [
+      "home",
+      "services"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "buy_dream_car_i3_descr",
+    "label": "მესამე ეტაპის აღწერა",
+    "group": "მესამე ეტაპი",
+    "kind": "text",
+    "maxLength": 2000,
+    "value": "ჩვენი გუნდი დაგეხმარება უპასუხო შენს ყველა შეკითხვას.",
+    "pages": [
+      "home",
+      "services"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "detailed_text_hand_i1",
+    "label": "მომსახურების ტექსტი 1",
+    "group": "მომსახურება",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "პრემიუმ კლასის დაუზიანებელი ავტომობილები!",
+    "pages": [
+      "home",
+      "about",
+      "services"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "detailed_text_hand_i2",
+    "label": "მომსახურების ტექსტი 2",
+    "group": "მომსახურება",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "შეიძინეთ თქვენთვის სასურველი ავტომობილი “AUTO1”- ში და დამატებით მიიღეთ თქვენი ავტომობილისთვის ყველა საჭირო მომსახურება ერთ სივრცეში.",
+    "pages": [
+      "home",
+      "about",
+      "services"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "detailed_text_hand_i3",
+    "label": "მომსახურების ტექსტი 3",
+    "group": "მომსახურება",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "გთავაზობთ მსუბუქი ავტომობილების , მოტოციკლების , სასოფლო-სამეურნეო და სამშენებლო ტექნიკის შეძენას .ასევე ვუზრუნველვყობთ ტექნიკურ შემოწმებას , უსაფრთხო ტრანსპორტირებას და დაზღვევას .",
+    "pages": [
+      "home",
+      "about",
+      "services"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "detailed_text_hand_i4",
+    "label": "მომსახურების ტექსტი 4",
+    "group": "მომსახურება",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "დაუზიანებელი ავტომობილების ყველაზე ფართო არჩევანი",
+    "pages": [
+      "home",
+      "about",
+      "services"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "detailed_text_hand_i5",
+    "label": "მომსახურების ტექსტი 5",
+    "group": "მომსახურება",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "ყველაზე სწრაფი და ხარისხიანი ტრანსპორტირება",
+    "pages": [
+      "home",
+      "about",
+      "services"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "detailed_text_hand_i6",
+    "label": "მომსახურების ტექსტი 6",
+    "group": "მომსახურება",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "პირადი ასისტენტის მომსახურეობა 24/7",
+    "pages": [
+      "home",
+      "about",
+      "services"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "detailed_text_hand_i7",
+    "label": "მომსახურების ტექსტი 7",
+    "group": "მომსახურება",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "ავტომობილის სრული ისტორიის შემოწმება",
+    "pages": [
+      "home",
+      "about",
+      "services"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "detailed_text_hand_i8",
+    "label": "მომსახურების ტექსტი 8",
+    "group": "მომსახურება",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "ნებიმიერი ავტომობილის შესახებ უფასო კონსულტაცია",
+    "pages": [
+      "home",
+      "about",
+      "services"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "sell_car",
+    "label": "გაყიდვის სათაური",
+    "group": "ყიდვა და გაყიდვა",
+    "kind": "text",
+    "maxLength": 2000,
+    "value": "ავტომობილის გაყიდვა გსურს?",
+    "pages": [
+      "home",
+      "about",
+      "services"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "sell_car_descr",
+    "label": "გაყიდვის აღწერა",
+    "group": "ყიდვა და გაყიდვა",
+    "kind": "text",
+    "maxLength": 2000,
+    "value": "ჩვენ ასევე დაგეხმარებით გაყიდოთ თქვენი ავტომობილი .",
+    "pages": [
+      "home",
+      "about",
+      "services"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "looking_for_car",
+    "label": "შერჩევის სათაური",
+    "group": "კონსულტაცია",
+    "kind": "text",
+    "maxLength": 2000,
+    "value": "ავტომობილს ეძებ?",
+    "pages": [
+      "home"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "looking_for_car_descr",
+    "label": "შერჩევის აღწერა",
+    "group": "კონსულტაცია",
+    "kind": "text",
+    "maxLength": 2000,
+    "value": "დაზოგე დრო, ენერგია და ფული და შეიძინე სასურველი ავტომობილი ჩვენი დახმარებით.",
+    "pages": [
+      "home"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "company.phone",
+    "label": "ტელეფონი",
+    "group": "კონტაქტი",
+    "kind": "phone",
+    "maxLength": 40,
+    "value": "+995 500 110 111",
+    "pages": [
+      "contact",
+      "general"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "company.email",
+    "label": "ელფოსტა",
+    "group": "კონტაქტი",
+    "kind": "email",
+    "maxLength": 254,
+    "value": "contact@auto1.ge",
+    "pages": [
+      "contact",
+      "general"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "company.address",
+    "label": "მისამართი",
+    "group": "კონტაქტი",
+    "kind": "text",
+    "maxLength": 300,
+    "value": "თბილისი, ნინო რამიშვილის 33",
+    "pages": [
+      "contact",
+      "general"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "company.weekdayHours",
+    "label": "სამუშაო დღეები",
+    "group": "სამუშაო საათები",
+    "kind": "text",
+    "maxLength": 200,
+    "value": "ორშაბათი–პარასკევი · 08:00–20:00",
+    "pages": [
+      "contact",
+      "general"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "company.weekendHours",
+    "label": "შაბათი–კვირა",
+    "group": "სამუშაო საათები",
+    "kind": "text",
+    "maxLength": 200,
+    "value": "შაბათი–კვირა · 10:00–18:00",
+    "pages": [
+      "contact",
+      "general"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "company.facebook",
+    "label": "Facebook",
+    "group": "სოციალური ქსელები",
+    "kind": "facebook",
+    "maxLength": 1000,
+    "value": "https://www.facebook.com/groups/5119954648027838",
+    "pages": [
+      "contact",
+      "general"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "company.whatsapp",
+    "label": "WhatsApp",
+    "group": "სოციალური ქსელები",
+    "kind": "whatsapp",
+    "maxLength": 200,
+    "value": "https://wa.me/995500110111",
+    "pages": [
+      "contact",
+      "general"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "company.latitude",
+    "label": "განედი",
+    "group": "რუკა",
+    "kind": "latitude",
+    "maxLength": 30,
+    "value": "41.71220204585798",
+    "pages": [
+      "contact",
+      "general"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "company.longitude",
+    "label": "გრძედი",
+    "group": "რუკა",
+    "kind": "longitude",
+    "maxLength": 30,
+    "value": "44.76655649987755",
+    "pages": [
+      "contact",
+      "general"
+    ],
+    "hint": "ეს ტექსტი რამდენიმე გვერდზე გამოიყენება."
+  },
+  {
+    "key": "home.hero.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "მთავარი ბანერი",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "home.search.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "სწრაფი ძიება",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "home.catalog.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "მანქანები",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "home.why.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "რატომ AUTO1",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "home.statistics.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "სტატისტიკა",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "home.makes.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "პოპულარული ბრენდები",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "home.journey.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "შეძენის ეტაპები",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "home.services.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "მომსახურება",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "home.sell.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "ყიდვა და გაყიდვა",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "home.journal.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "გზამკვლევი",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "home.finale.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "კონსულტაცია",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "home.hero.title.enabled",
+    "label": "სათაურის ჩვენება",
+    "group": "მთავარი ბანერი",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "home.hero.description.enabled",
+    "label": "აღწერის ჩვენება",
+    "group": "მთავარი ბანერი",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "home.hero.button.enabled",
+    "label": "ღილაკის ჩვენება",
+    "group": "მთავარი ბანერი",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "home.hero.button",
+    "label": "ღილაკის ტექსტი",
+    "group": "მთავარი ბანერი",
+    "kind": "text",
+    "maxLength": 120,
+    "value": "აღმოაჩინე ავტომობილები",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "home.journal.title",
+    "label": "სათაური",
+    "group": "გზამკვლევი",
+    "kind": "text",
+    "maxLength": 200,
+    "value": "აირჩიე მეტი ცოდნით",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "home.makes.title",
+    "label": "სათაური",
+    "group": "პოპულარული ბრენდები",
+    "kind": "text",
+    "maxLength": 200,
+    "value": "პოპულარული ბრენდები",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "media.performance.desktop.image",
+    "label": "ფოტო · კომპიუტერი",
+    "group": "მთავარი ბანერი",
+    "kind": "image",
+    "maxLength": 2048,
+    "value": "/assets/home/performance-desktop.jpg",
+    "pages": [
+      "home"
+    ],
+    "hint": "ვიდეოს ჩატვირთვამდე და ფოტო რეჟიმში ჩანს."
+  },
+  {
+    "key": "media.performance.desktop.video",
+    "label": "ვიდეო · კომპიუტერი",
+    "group": "მთავარი ბანერი",
+    "kind": "video",
+    "maxLength": 2048,
+    "value": "/assets/home/performance-desktop.mp4",
+    "pages": [
+      "home"
+    ],
+    "hint": "ცარიელი დატოვეთ, თუ მხოლოდ ფოტო გსურთ."
+  },
+  {
+    "key": "media.performance.mobile.image",
+    "label": "ფოტო · მობილური",
+    "group": "მთავარი ბანერი",
+    "kind": "image",
+    "maxLength": 2048,
+    "value": "/assets/home/performance-mobile.jpg",
+    "pages": [
+      "home"
+    ],
+    "hint": "ვიდეოს ჩატვირთვამდე და ფოტო რეჟიმში ჩანს."
+  },
+  {
+    "key": "media.performance.mobile.video",
+    "label": "ვიდეო · მობილური",
+    "group": "მთავარი ბანერი",
+    "kind": "video",
+    "maxLength": 2048,
+    "value": "/assets/home/performance-mobile.mp4",
+    "pages": [
+      "home"
+    ],
+    "hint": "ცარიელი დატოვეთ, თუ მხოლოდ ფოტო გსურთ."
+  },
+  {
+    "key": "media.discover.desktop.image",
+    "label": "ფოტო · კომპიუტერი",
+    "group": "პირველი ეტაპი",
+    "kind": "image",
+    "maxLength": 2048,
+    "value": "/assets/home/discover-desktop.jpg",
+    "pages": [
+      "home"
+    ],
+    "hint": "ვიდეოს ჩატვირთვამდე და ფოტო რეჟიმში ჩანს."
+  },
+  {
+    "key": "media.discover.desktop.video",
+    "label": "ვიდეო · კომპიუტერი",
+    "group": "პირველი ეტაპი",
+    "kind": "video",
+    "maxLength": 2048,
+    "value": "/assets/home/discover-desktop.mp4",
+    "pages": [
+      "home"
+    ],
+    "hint": "ცარიელი დატოვეთ, თუ მხოლოდ ფოტო გსურთ."
+  },
+  {
+    "key": "media.discover.mobile.image",
+    "label": "ფოტო · მობილური",
+    "group": "პირველი ეტაპი",
+    "kind": "image",
+    "maxLength": 2048,
+    "value": "/assets/home/discover-mobile.jpg",
+    "pages": [
+      "home"
+    ],
+    "hint": "ვიდეოს ჩატვირთვამდე და ფოტო რეჟიმში ჩანს."
+  },
+  {
+    "key": "media.discover.mobile.video",
+    "label": "ვიდეო · მობილური",
+    "group": "პირველი ეტაპი",
+    "kind": "video",
+    "maxLength": 2048,
+    "value": "/assets/home/discover-mobile.mp4",
+    "pages": [
+      "home"
+    ],
+    "hint": "ცარიელი დატოვეთ, თუ მხოლოდ ფოტო გსურთ."
+  },
+  {
+    "key": "media.compare.desktop.image",
+    "label": "ფოტო · კომპიუტერი",
+    "group": "მეორე ეტაპი",
+    "kind": "image",
+    "maxLength": 2048,
+    "value": "/assets/home/compare-desktop.jpg",
+    "pages": [
+      "home"
+    ],
+    "hint": "ვიდეოს ჩატვირთვამდე და ფოტო რეჟიმში ჩანს."
+  },
+  {
+    "key": "media.compare.desktop.video",
+    "label": "ვიდეო · კომპიუტერი",
+    "group": "მეორე ეტაპი",
+    "kind": "video",
+    "maxLength": 2048,
+    "value": "/assets/home/compare-desktop.mp4",
+    "pages": [
+      "home"
+    ],
+    "hint": "ცარიელი დატოვეთ, თუ მხოლოდ ფოტო გსურთ."
+  },
+  {
+    "key": "media.compare.mobile.image",
+    "label": "ფოტო · მობილური",
+    "group": "მეორე ეტაპი",
+    "kind": "image",
+    "maxLength": 2048,
+    "value": "/assets/home/compare-mobile.jpg",
+    "pages": [
+      "home"
+    ],
+    "hint": "ვიდეოს ჩატვირთვამდე და ფოტო რეჟიმში ჩანს."
+  },
+  {
+    "key": "media.compare.mobile.video",
+    "label": "ვიდეო · მობილური",
+    "group": "მეორე ეტაპი",
+    "kind": "video",
+    "maxLength": 2048,
+    "value": "/assets/home/compare-mobile.mp4",
+    "pages": [
+      "home"
+    ],
+    "hint": "ცარიელი დატოვეთ, თუ მხოლოდ ფოტო გსურთ."
+  },
+  {
+    "key": "media.consult.desktop.image",
+    "label": "ფოტო · კომპიუტერი",
+    "group": "მესამე ეტაპი",
+    "kind": "image",
+    "maxLength": 2048,
+    "value": "/assets/home/consult-desktop.jpg",
+    "pages": [
+      "home"
+    ],
+    "hint": "ვიდეოს ჩატვირთვამდე და ფოტო რეჟიმში ჩანს."
+  },
+  {
+    "key": "media.consult.desktop.video",
+    "label": "ვიდეო · კომპიუტერი",
+    "group": "მესამე ეტაპი",
+    "kind": "video",
+    "maxLength": 2048,
+    "value": "/assets/home/consult-desktop.mp4",
+    "pages": [
+      "home"
+    ],
+    "hint": "ცარიელი დატოვეთ, თუ მხოლოდ ფოტო გსურთ."
+  },
+  {
+    "key": "media.consult.mobile.image",
+    "label": "ფოტო · მობილური",
+    "group": "მესამე ეტაპი",
+    "kind": "image",
+    "maxLength": 2048,
+    "value": "/assets/home/consult-mobile.jpg",
+    "pages": [
+      "home"
+    ],
+    "hint": "ვიდეოს ჩატვირთვამდე და ფოტო რეჟიმში ჩანს."
+  },
+  {
+    "key": "media.consult.mobile.video",
+    "label": "ვიდეო · მობილური",
+    "group": "მესამე ეტაპი",
+    "kind": "video",
+    "maxLength": 2048,
+    "value": "/assets/home/consult-mobile.mp4",
+    "pages": [
+      "home"
+    ],
+    "hint": "ცარიელი დატოვეთ, თუ მხოლოდ ფოტო გსურთ."
+  },
+  {
+    "key": "why.image1",
+    "label": "ფოტო 1",
+    "group": "რატომ AUTO1",
+    "kind": "image",
+    "maxLength": 2048,
+    "value": "/assets/reasons/team-1000.webp",
+    "pages": [
+      "home",
+      "about",
+      "services",
+      "contact"
+    ],
+    "hint": "საერთოა გვერდებისთვის, სადაც „რატომ AUTO1“ ჩანს."
+  },
+  {
+    "key": "why.image2",
+    "label": "ფოტო 2",
+    "group": "რატომ AUTO1",
+    "kind": "image",
+    "maxLength": 2048,
+    "value": "/assets/reasons/tailored-1000.webp",
+    "pages": [
+      "home",
+      "about",
+      "services",
+      "contact"
+    ],
+    "hint": "საერთოა გვერდებისთვის, სადაც „რატომ AUTO1“ ჩანს."
+  },
+  {
+    "key": "why.image3",
+    "label": "ფოტო 3",
+    "group": "რატომ AUTO1",
+    "kind": "image",
+    "maxLength": 2048,
+    "value": "/assets/reasons/transparent-1000.webp",
+    "pages": [
+      "home",
+      "about",
+      "services",
+      "contact"
+    ],
+    "hint": "საერთოა გვერდებისთვის, სადაც „რატომ AUTO1“ ჩანს."
+  },
+  {
+    "key": "about.title",
+    "label": "მთავარი სათაური",
+    "group": "გვერდის შესავალი",
+    "kind": "text",
+    "maxLength": 200,
+    "value": "დაუზიანებელი ავტომობილების პირველი აუქციონი საქართველოში",
+    "pages": [
+      "about"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "about.intro",
+    "label": "აღწერა",
+    "group": "გვერდის შესავალი",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "შეიძინეთ თქვენთვის სასურველი ავტომობილი “AUTO1”- ში და დამატებით მიიღეთ თქვენი ავტომობილისთვის ყველა საჭირო მომსახურება ერთ სივრცეში.",
+    "pages": [
+      "about"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "about.image",
+    "label": "ბანერის ფოტო",
+    "group": "გვერდის შესავალი",
+    "kind": "image",
+    "maxLength": 2048,
+    "value": "",
+    "pages": [
+      "about"
+    ],
+    "hint": "სურვილისამებრ; ცარიელი ნიშნავს ფონის გარეშე."
+  },
+  {
+    "key": "about.story.title",
+    "label": "სათაური",
+    "group": "კომპანიის შესახებ",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "ერთად ვიპოვოთ\nშესაფერისი ავტომობილი.",
+    "pages": [
+      "about"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "about.story.body",
+    "label": "აღწერა",
+    "group": "კომპანიის შესახებ",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "გადახედე შეთავაზებებს შენი ბიუჯეტითა და სასურველი მახასიათებლებით. ჩვენს გუნდთან შეგიძლია შეადარო ვარიანტები და მიიღო პასუხები ავტომობილთან დაკავშირებულ კითხვებზე.",
+    "pages": [
+      "about"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "about.story.extra",
+    "label": "დამატებითი ტექსტი",
+    "group": "კომპანიის შესახებ",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "გუნდი ავტომობილის გაყიდვაშიც გაგიწევს დახმარებას.",
+    "pages": [
+      "about"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "about.step1.title",
+    "label": "ეტაპი 1 · სათაური",
+    "group": "კომპანიის შესახებ",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "მოძებნე",
+    "pages": [
+      "about"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "about.step1.body",
+    "label": "ეტაპი 1 · აღწერა",
+    "group": "კომპანიის შესახებ",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "აირჩიე მარკა, წელი, ბიუჯეტი და სხვა მნიშვნელოვანი პირობები.",
+    "pages": [
+      "about"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "about.step2.title",
+    "label": "ეტაპი 2 · სათაური",
+    "group": "კომპანიის შესახებ",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "დაათვალიერე",
+    "pages": [
+      "about"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "about.step2.body",
+    "label": "ეტაპი 2 · აღწერა",
+    "group": "კომპანიის შესახებ",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "შეადარე ავტომობილების მახასიათებლები და ხელმისაწვდომი მედია.",
+    "pages": [
+      "about"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "about.step3.title",
+    "label": "ეტაპი 3 · სათაური",
+    "group": "კომპანიის შესახებ",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "გაიარე კონსულტაცია",
+    "pages": [
+      "about"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "about.step3.body",
+    "label": "ეტაპი 3 · აღწერა",
+    "group": "კომპანიის შესახებ",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "დეტალებზე AUTO1-ის გუნდს დაუკავშირდი.",
+    "pages": [
+      "about"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "about.closing.title",
+    "label": "სათაური",
+    "group": "კონსულტაცია",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "დავიწყოთ შენი ავტომობილით.",
+    "pages": [
+      "about"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "about.story.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "კომპანიის შესახებ",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "about"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "about.services.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "მომსახურება",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "about"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "about.why.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "რატომ AUTO1",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "about"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "about.sell.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "ყიდვა და გაყიდვა",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "about"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "about.closing.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "კონსულტაცია",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "about"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "services.title",
+    "label": "მთავარი სათაური",
+    "group": "გვერდის შესავალი",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "ყველა საჭირო მომსახურება\nერთ სივრცეში.",
+    "pages": [
+      "services"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "services.intro",
+    "label": "აღწერა",
+    "group": "გვერდის შესავალი",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "შეიძინეთ თქვენთვის სასურველი ავტომობილი “AUTO1”- ში და დამატებით მიიღეთ თქვენი ავტომობილისთვის ყველა საჭირო მომსახურება ერთ სივრცეში.",
+    "pages": [
+      "services"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "services.image",
+    "label": "ბანერის ფოტო",
+    "group": "გვერდის შესავალი",
+    "kind": "image",
+    "maxLength": 2048,
+    "value": "",
+    "pages": [
+      "services"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "services.description.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "მომსახურება",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "services"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "services.steps.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "შეძენის ეტაპები",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "services"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "services.why.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "რატომ AUTO1",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "services"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "services.sell.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "ყიდვა და გაყიდვა",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "services"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "contact.title",
+    "label": "სათაური",
+    "group": "გვერდის შესავალი",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "კონტაქტი",
+    "pages": [
+      "contact"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "contact.intro",
+    "label": "აღწერა",
+    "group": "გვერდის შესავალი",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "ავტომობილის შერჩევისთვის, გაყიდვისთვის ან დეტალების დასაზუსტებლად დაუკავშირდი ჩვენს გუნდს.",
+    "pages": [
+      "contact"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "contact.image",
+    "label": "გვერდის ფოტო",
+    "group": "გვერდის შესავალი",
+    "kind": "image",
+    "maxLength": 2048,
+    "value": "",
+    "pages": [
+      "contact"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "contact.hours.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "სამუშაო საათები",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "contact"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "contact.social.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "სოციალური ქსელები",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "contact"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "contact.map.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "რუკა",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "contact"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "contact.form.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "დაკავშირების ფორმა",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "contact"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "contact.why.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "რატომ AUTO1",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "contact"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "general.newsletter.enabled",
+    "label": "გამოწერის ბლოკის ჩვენება",
+    "group": "გამოწერა",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "general"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "newsletter.title",
+    "label": "სათაური",
+    "group": "გამოწერა",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "გსურს გამოწერა?",
+    "pages": [
+      "general"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "newsletter.description",
+    "label": "აღწერა",
+    "group": "გამოწერა",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "გამოწერის გააქტიურებით შენ მიიღებ შეტყობინებას ყოველ ახალდადებულ განცხადებაზე",
+    "pages": [
+      "general"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "general.footer.enabled",
+    "label": "ქვედა ნაწილის ჩვენება",
+    "group": "ქვედა ნაწილი",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "general"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "footer.tagline",
+    "label": "ქვედა წარწერა",
+    "group": "ქვედა ნაწილი",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "შერჩევა · ტრანსპორტირება · კონსულტაცია",
+    "pages": [
+      "general"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.title",
+    "label": "სათაური",
+    "group": "გვერდის შესავალი",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "მანქანის არჩევა\nმეტი სიცხადით.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.intro",
+    "label": "აღწერა",
+    "group": "გვერდის შესავალი",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "პრაქტიკული გზამკვლევები, რომლებიც დაგეხმარება შეადარო მონაცემები, ფოტოები და ავტომობილის მდგომარეობა.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.daunagebeli-avtomobilis-shercheva.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "სტატია 1",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.daunagebeli-avtomobilis-shercheva.category",
+    "label": "კატეგორია",
+    "group": "სტატია 1",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "არჩევის გზამკვლევი",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.daunagebeli-avtomobilis-shercheva.title",
+    "label": "სათაური",
+    "group": "სტატია 1",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "დაუზიანებელი ავტომობილის შერჩევა: რას უნდა მიაქციო ყურადღება",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.daunagebeli-avtomobilis-shercheva.description",
+    "label": "მოკლე აღწერა",
+    "group": "სტატია 1",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "ფოტოები, ისტორია და მდგომარეობა — პრაქტიკული კითხვები, რომლებიც ავტომობილის არჩევამდე უნდა გადაამოწმო.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.daunagebeli-avtomobilis-shercheva.intro",
+    "label": "შესავალი",
+    "group": "სტატია 1",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "ავტომობილის განცხადებაში სიტყვა „დაუზიანებელი“ მხოლოდ დასაწყისია. გადაწყვეტილებამდე შეადარე განცხადების ინფორმაცია ფოტოებს, დოკუმენტებსა და მანქანის რეალურ მდგომარეობას.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.daunagebeli-avtomobilis-shercheva.section0.title",
+    "label": "ნაწილი 1 · სათაური",
+    "group": "სტატია 1",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "ფოტოებს მთლიანობაში შეხედე",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.daunagebeli-avtomobilis-shercheva.section0.paragraph0",
+    "label": "ნაწილი 1 · აბზაცი 1",
+    "group": "სტატია 1",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "შეამოწმე მანქანის ყველა ხელმისაწვდომი ფოტო და არა მხოლოდ მთავარი კადრი. დააკვირდი პანელებს შორის დაშორებებს, საღებავის ტონს, მინებს, ფარებსა და სალონის ცვეთას.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.daunagebeli-avtomobilis-shercheva.section0.paragraph1",
+    "label": "ნაწილი 1 · აბზაცი 2",
+    "group": "სტატია 1",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "თუ მნიშვნელოვანი კუთხე ან დეტალი არ ჩანს, მოითხოვე დამატებითი ფოტო. ერთი კარგი ფოტო ყველა კითხვას ვერ პასუხობს.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.daunagebeli-avtomobilis-shercheva.section1.title",
+    "label": "ნაწილი 2 · სათაური",
+    "group": "სტატია 1",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "შეადარე მონაცემები და დოკუმენტები",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.daunagebeli-avtomobilis-shercheva.section1.paragraph0",
+    "label": "ნაწილი 2 · აბზაცი 1",
+    "group": "სტატია 1",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "შეადარე VIN ძარის ნიშნულზე და საბუთებში მითითებულ ნომერს. გადაამოწმე გამოშვების წელი, კომპლექტაცია, გარბენი და საკუთრების დოკუმენტები.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.daunagebeli-avtomobilis-shercheva.section1.paragraph1",
+    "label": "ნაწილი 2 · აბზაცი 2",
+    "group": "სტატია 1",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "VIN ისტორიის მოძიებაში გეხმარება, თუმცა ცალკე ანგარიში ავტომობილის დღევანდელ მდგომარეობას ვერ ამტკიცებს. შედეგი ყოველთვის რეალურ დათვალიერებას შეუთავსე.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.daunagebeli-avtomobilis-shercheva.section2.title",
+    "label": "ნაწილი 3 · სათაური",
+    "group": "სტატია 1",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "მდგომარეობა დამოუკიდებლად გადაამოწმე",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.daunagebeli-avtomobilis-shercheva.section2.paragraph0",
+    "label": "ნაწილი 3 · აბზაცი 1",
+    "group": "სტატია 1",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "თუ შესაძლებელია, მოითხოვე დამოუკიდებელი ტექნიკური დათვალიერება. ყურადღება მიაქციე ძარის გეომეტრიას, ქვედა ნაწილს, აირბაგების სისტემას, ძრავსა და კოლოფს.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.daunagebeli-avtomobilis-shercheva.section2.paragraph1",
+    "label": "ნაწილი 3 · აბზაცი 2",
+    "group": "სტატია 1",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "როცა რომელიმე ინფორმაცია არ დასტურდება, ჩაინიშნე ის როგორც უცნობი და გადაწყვეტილება დამატებითი შემოწმების შემდეგ მიიღე.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.manqanebis-dzieba-filtrebit.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "სტატია 2",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.manqanebis-dzieba-filtrebit.category",
+    "label": "კატეგორია",
+    "group": "სტატია 2",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "AUTO1-ის გზამკვლევი",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.manqanebis-dzieba-filtrebit.title",
+    "label": "სათაური",
+    "group": "სტატია 2",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "როგორ მოძებნო სასურველი მანქანა ფილტრებით",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.manqanebis-dzieba-filtrebit.description",
+    "label": "მოკლე აღწერა",
+    "group": "სტატია 2",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "მარკა, წელი, საწვავი, გადაცემათა კოლოფი, გარბენი და ბიუჯეტი — ძიების მარტივი თანმიმდევრობა.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.manqanebis-dzieba-filtrebit.intro",
+    "label": "შესავალი",
+    "group": "სტატია 2",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "სწორი ფილტრები არჩევანს ამარტივებს. დაიწყე აუცილებელი პირობებით, შემდეგ კი შედეგების მიხედვით დაავიწროვე ძიება.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.manqanebis-dzieba-filtrebit.section0.title",
+    "label": "ნაწილი 1 · სათაური",
+    "group": "სტატია 2",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "დაიწყე მარკითა და მოდელით",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.manqanebis-dzieba-filtrebit.section0.paragraph0",
+    "label": "ნაწილი 1 · აბზაცი 1",
+    "group": "სტატია 2",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "მთავარ გვერდზე შეგიძლია აირჩიო მარკა და შესაბამისი მოდელი. თუ კონკრეტულ მოდელზე ჯერ არ ჩამოყალიბებულხარ, დატოვე ყველა მარკა და ჯერ წელით ან ბიუჯეტით მოძებნე.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.manqanebis-dzieba-filtrebit.section1.title",
+    "label": "ნაწილი 2 · სათაური",
+    "group": "სტატია 2",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "დააყენე რეალისტური დიაპაზონები",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.manqanebis-dzieba-filtrebit.section1.paragraph0",
+    "label": "ნაწილი 2 · აბზაცი 1",
+    "group": "სტატია 2",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "მიუთითე გამოშვების წლების შუალედი, ბიუჯეტი და ვალუტა. გარბენის მაქსიმუმი გამოიყენე როგორც საწყისი შეზღუდვა და არა როგორც მანქანის მდგომარეობის ერთადერთი საზომი.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.manqanebis-dzieba-filtrebit.section1.paragraph1",
+    "label": "ნაწილი 2 · აბზაცი 2",
+    "group": "სტატია 2",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "ფასით ძიებისთვის აირჩიე ვალუტა, რათა სხვადასხვა ვალუტის თანხები ერთმანეთში არ აგერიოს.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.manqanebis-dzieba-filtrebit.section2.title",
+    "label": "ნაწილი 3 · სათაური",
+    "group": "სტატია 2",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "შეადარე დარჩენილი ვარიანტები",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.manqanebis-dzieba-filtrebit.section2.paragraph0",
+    "label": "ნაწილი 3 · აბზაცი 1",
+    "group": "სტატია 2",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "საწვავის, გადაცემათა კოლოფისა და წამყვანი თვლების არჩევის შემდეგ გახსენი მანქანის დეტალი. იქ ნახავ ხელმისაწვდომ მახასიათებლებსა და ფოტოებს, ხოლო დამატებითი ინფორმაციისთვის შეგიძლია AUTO1-ს დაუკავშირდე.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.manqanebis-dzieba-filtrebit.section2.paragraph1",
+    "label": "ნაწილი 3 · აბზაცი 2",
+    "group": "სტატია 2",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "თუ შედეგი ცოტაა, მოხსენი ერთი ფილტრი და თავიდან შეადარე შეთავაზებები.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.vin-kodi-da-misi-sazghvrebi.enabled",
+    "label": "ბლოკის ჩვენება",
+    "group": "სტატია 3",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.vin-kodi-da-misi-sazghvrebi.category",
+    "label": "კატეგორია",
+    "group": "სტატია 3",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "ავტომობილის ცოდნა",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.vin-kodi-da-misi-sazghvrebi.title",
+    "label": "სათაური",
+    "group": "სტატია 3",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "VIN კოდი რას გეუბნება — და რას ვერ ადასტურებს",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.vin-kodi-da-misi-sazghvrebi.description",
+    "label": "მოკლე აღწერა",
+    "group": "სტატია 3",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "VIN ავტომობილის იდენტიფიცირებაში გეხმარება, მაგრამ დათვალიერებასა და დოკუმენტების შემოწმებას ვერ ცვლის.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.vin-kodi-da-misi-sazghvrebi.intro",
+    "label": "შესავალი",
+    "group": "სტატია 3",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "VIN ავტომობილის უნიკალური იდენტიფიკატორია. ის სასარგებლოა ძიებისთვის და ჩანაწერების შესადარებლად, თუმცა მარტო ეს კოდი მანქანის ისტორიასა და მდგომარეობაზე სრულ პასუხს არ იძლევა.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.vin-kodi-da-misi-sazghvrebi.section0.title",
+    "label": "ნაწილი 1 · სათაური",
+    "group": "სტატია 3",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "შეამოწმე იდენტიფიკატორის შესაბამისობა",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.vin-kodi-da-misi-sazghvrebi.section0.paragraph0",
+    "label": "ნაწილი 1 · აბზაცი 1",
+    "group": "სტატია 3",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "შეადარე VIN განცხადებაში, ავტომობილზე დატანილ ნიშნულებსა და რეგისტრაციის დოკუმენტებში. განსხვავება დამატებით გადამოწმებას მოითხოვს.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.vin-kodi-da-misi-sazghvrebi.section1.title",
+    "label": "ნაწილი 2 · სათაური",
+    "group": "სტატია 3",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "ისტორიის ანგარიში სრულ შემოწმებად არ ჩათვალო",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.vin-kodi-da-misi-sazghvrebi.section1.paragraph0",
+    "label": "ნაწილი 2 · აბზაცი 1",
+    "group": "სტატია 3",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "სხვადასხვა წყარო სხვადასხვა ჩანაწერს ინახავს. ჩანაწერის არქონა არ ამტკიცებს, რომ ინციდენტი არ მომხდარა, ხოლო ჩანაწერი თავისთავად დღევანდელ ტექნიკურ მდგომარეობას არ აღწერს.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.vin-kodi-da-misi-sazghvrebi.section1.paragraph1",
+    "label": "ნაწილი 2 · აბზაცი 2",
+    "group": "სტატია 3",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "ანგარიში შეადარე ფოტოებს, ტექნიკურ დათვალიერებასა და საკუთრების საბუთებს.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.vin-kodi-da-misi-sazghvrebi.section2.title",
+    "label": "ნაწილი 3 · სათაური",
+    "group": "სტატია 3",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "გადაწყვეტილება რამდენიმე წყაროს მიხედვით მიიღე",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "blog.vin-kodi-da-misi-sazghvrebi.section2.paragraph0",
+    "label": "ნაწილი 3 · აბზაცი 1",
+    "group": "სტატია 3",
+    "kind": "text",
+    "maxLength": 3000,
+    "value": "სთხოვე გამყიდველს ყველა ხელმისაწვდომი დოკუმენტი და საჭიროების შემთხვევაში დამოუკიდებელ სპეციალისტს მიმართე. შეუსაბამო ან დაუდასტურებელი ინფორმაცია საბოლოო გადაწყვეტილებამდე გაარკვიე.",
+    "pages": [
+      "blog"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "media.performance.video.enabled",
+    "label": "ვიდეოს ჩვენება",
+    "group": "მთავარი ბანერი",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "media.discover.video.enabled",
+    "label": "ვიდეოს ჩვენება",
+    "group": "პირველი ეტაპი",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "media.compare.video.enabled",
+    "label": "ვიდეოს ჩვენება",
+    "group": "მეორე ეტაპი",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  },
+  {
+    "key": "media.consult.video.enabled",
+    "label": "ვიდეოს ჩვენება",
+    "group": "მესამე ეტაპი",
+    "kind": "boolean",
+    "maxLength": 5,
+    "value": "true",
+    "pages": [
+      "home"
+    ],
+    "hint": ""
+  }
+]
