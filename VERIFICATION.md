@@ -5,7 +5,7 @@ Prepared from the existing dealer/catalog application on 2026-11-15. No original
 ## Checked
 
 - Original administration TypeScript/Vite production build passed.
-- Next.js Webpack production compilation, TypeScript and route generation passed. Preparation reused a local dependency junction; standalone tracing warned about dependencies outside the build root. A clean `npm ci` is required for a self-contained deployment build. The local runner uses Next dev with Webpack and does not depend on that traced artifact.
+- Next.js Webpack production compilation, TypeScript and route generation passed locally. Initial dependency-junction tracing warnings were specific to that preparation environment; the [clean Node 24 hosted build](https://github.com/uchajanashia/auto1-dealer-platform/actions/runs/43736326546) subsequently passed after `npm ci`. The local runner uses Next dev with Webpack.
 - Core and Manheim JAR packaging passed on Java 21.
 - Real isolated MySQL integration passed: authenticated import, invalid credential replacement preservation, separate inventory and unique publication, dealer overrides, manual delete suppression, import history, expiry preservation, restart persistence, filtered searches, exclusion/restore, partial bulk results, saved rules, automatic filtered publication, scheduled import and disconnect/reconnect.
 - Original frontend/helpers/contracts: 56 tests passed after installing the separately locked contracts dependencies and updating one stale source-filter expectation.
@@ -38,7 +38,7 @@ Prepared from the existing dealer/catalog application on 2026-11-15. No original
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs two independent jobs on Ubuntu 24.04: Node 24 tests/builds for the real frontend, contracts, experimental bridge and Pages preview; Java 21 Maven verification for Core and Manheim. Official checkout/setup actions are pinned to verified commit SHAs. CI uses clean lockfile installs, read-only repository permissions and no application secrets. The native MySQL fixture and deployment are deliberately separate. The workflow has not yet run on GitHub; local command results above do not claim a hosted CI pass.
+`.github/workflows/ci.yml` runs two independent jobs on Ubuntu 24.04: Node 24 tests/builds for the real frontend, contracts, experimental bridge and Pages preview; Java 21 Maven verification for Core and Manheim. Official checkout/setup actions are pinned to verified commit SHAs. CI uses clean lockfile installs, read-only repository permissions and no application secrets. The native MySQL fixture and deployment are deliberately separate. [Hosted run 43736326546](https://github.com/uchajanashia/auto1-dealer-platform/actions/runs/43736326546) completed successfully on 2026-11-15 for commit `22714744188fd46c751abc0630fc9cdf1caecdcb`. Both Node 24 and Java 21 jobs passed, including clean dependency installation, all configured tests and all three frontend builds. No CI-specific code fixes were required.
 
 The publication boundary was checked with Git: `.tools`, root/nested `node_modules`, `dist`, `target` and `.next` are ignored; source, workflow and `docs/index.html` remain eligible.
 

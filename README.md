@@ -77,7 +77,7 @@ $env:MYSQL_BASEDIR = 'C:\tools\mysql-8.4'
 node quality/mysql-manheim-smoke.mjs
 ```
 
-GitHub Actions runs the portable tests and builds on Node 24 and Java 21 for pushes and pull requests. Its first hosted result will be available after publication; the native MySQL integration remains a separate local check.
+GitHub Actions runs the portable tests and builds on Node 24 and Java 21 for pushes and pull requests. [The first hosted run passed](https://github.com/uchajanashia/auto1-dealer-platform/actions/runs/43736326546) for source `22714744188f`, including clean lockfile installs, frontend/preview tests and builds, and Core/Manheim Maven verification. The native MySQL integration remains a separate local check.
 
 The last command requires the packaged service JARs from the full-run instructions. [VERIFICATION.md](VERIFICATION.md) records the checked scope, source adjustments and remaining limitations.
 

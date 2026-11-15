@@ -27,7 +27,7 @@
     "admin": "passed",
     "pages_typescript_and_vite": "passed",
     "java_jars": "passed",
-    "next_webpack": "compiled and typechecked; reused dependency junction caused standalone tracing warnings"
+    "next_webpack": "passed locally and on clean Node 24 GitHub Actions runner"
   },
   "integration": "real isolated MySQL + Core + connector + synthetic loopback upstream passed",
   "local_http": {
@@ -50,5 +50,13 @@
     "original Git history",
     "installed dependencies",
     "live account probes"
-  ]
+  ],
+  "hosted_ci": {
+    "url": "https://github.com/uchajanashia/auto1-dealer-platform/actions/runs/43736326546",
+    "head_sha": "22714744188fd46c751abc0630fc9cdf1caecdcb",
+    "conclusion": "success",
+    "node24": "success",
+    "java21": "success",
+    "date": "2026-11-15"
+  }
 }
