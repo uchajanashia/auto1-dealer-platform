@@ -1,12 +1,18 @@
 import type { MetadataRoute } from "next";
+import {headers} from "next/headers";
+import {isIndexableHost,siteUrl} from "../lib/seo";
+export const dynamic="force-dynamic";
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  if (!isIndexableHost((await headers()).get("host"))) {
+    return {rules: {userAgent: "*", disallow: "/"}};
+  }
   return {
     rules: {
       userAgent: "*",
-      allow: "/",
+      allow: ["/", "/api/v1/media/"],
       disallow: ["/api/", "/crm", "/team", "/calculator"],
     },
-    sitemap: "https://auto1.ge/sitemap.xml",
+    sitemap: siteUrl+"/sitemap.xml",
   };
 }

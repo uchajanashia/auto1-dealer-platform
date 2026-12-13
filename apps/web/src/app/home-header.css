@@ -15,7 +15,7 @@ body:has(.home-experience) > .header[data-home-surface="solid"] .header-phone{bo
 body:has(.home-experience) > .header .header-menu summary{color:inherit}
 body:has(.home-experience) > .header .header-menu nav{background:#fff;color:#18263d;box-shadow:0 12px 32px #04247c22}
 /* Six Georgian navigation labels need a menu before the tablet layout gets tight. */
-@media(max-width:1100px){
+@media(max-width:1230px){
   body > .header .desktop-navigation{display:none}
   .header .header-menu{display:block;margin-left:auto;position:relative}
   .header .header-menu summary{cursor:pointer;display:flex;align-items:center;gap:16px;min-height:44px;list-style:none;font-size:14px}
@@ -42,5 +42,36 @@ body > .header .nav-catalog>span{font:20px/1 Arial}
 body > .header .desktop-navigation .nav-catalog:hover,
 body:has(.home-experience) > .header .desktop-navigation .nav-catalog:hover{background:#b8002a;color:#fff}
 body > .header .header-menu nav .nav-catalog{justify-content:space-between;color:#c6002e!important;font-weight:600}
+
+:root{--electric-green:#0b6144;--electric-dark:#073b2b;--electric-light:#e9f6ef;--electric-line:#bbdcca}
+body > .header .desktop-navigation .nav-electric,
+body:has(.home-experience) > .header .desktop-navigation .nav-electric,
+body:has(.home-experience) > .header[data-home-surface="solid"] .desktop-navigation .nav-electric{
+  display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 15px;border-radius:24px;
+  background:var(--electric-green);color:white;font-weight:700;white-space:nowrap;border:1px solid #ffffff28;
+}
+body > .header .desktop-navigation .nav-electric:hover,
+body:has(.home-experience) > .header .desktop-navigation .nav-electric:hover,
+body:has(.home-experience) > .header[data-home-surface="solid"] .desktop-navigation .nav-electric:hover{background:var(--electric-dark);color:white}
+.header .nav-electric svg{width:17px;height:17px;flex:none}
+body > .header .header-menu nav .nav-electric{
+  display:flex!important;align-items:center;gap:8px;min-height:44px;margin-block:3px;padding:0 10px;
+  border-radius:8px;background:var(--electric-green);color:white!important;font-weight:700;
+}
 @media(max-width:760px){body > .header .logo{width:164px;max-height:58px}}
 @media(max-width:380px){body > .header .logo{width:140px;max-height:52px}.header-menu summary{gap:10px}}
+.missing-page{padding-block:clamp(70px,12vh,160px);max-width:720px}
+.missing-page form{display:flex;flex-wrap:wrap;gap:12px;margin-block:24px 36px}
+.missing-page input{min-width:0;flex:1 1 250px;padding:15px;border:1px solid #aeb8c6;border-radius:6px}
+/* Keep the journal link and language controls within the header at intermediate widths. */
+@media(min-width:1231px) and (max-width:1430px){
+  body > .header .header-inner{gap:18px}
+  body > .header .logo{width:158px}
+  body > .header .desktop-navigation{gap:12px;font-size:13px}
+  body > .header .header-phone{padding-left:15px}
+}
+@media(max-width:440px){
+  body > .header .header-menu summary{gap:7px;padding-inline:0;font-size:13px}
+  body > .header .header-menu nav{right:-46px;width:min(235px,calc(100vw - 54px))}
+  body > .header .logo{width:clamp(98px,33vw,144px)}
+}

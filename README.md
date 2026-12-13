@@ -16,6 +16,10 @@ This repository contains the actual application source: a Next.js storefront, a 
 
 The Copart, IAA and analytics modules are scaffolding. They are included to make the architecture honest, not as completed integrations. The browser reconnect extension is experimental; it is not required for the synthetic demo.
 
+## Explore the storefront
+
+The [catalog demo](apps/web/DISCOVERY.md) runs locally with 200 synthetic listings. Try the Georgian, English and Russian model pages, popular searches, browser-local bookmarks and bilingual buyer comparisons. The demo does not contact an auction or send notifications.
+
 ## Try the public preview locally
 
 Requires Node.js 22.18+ (Node 24 LTS is suitable). Dependencies are pinned in the lockfiles.

@@ -1,36 +1,23 @@
 /* The homepage's closing chapters share the opening's editorial grid. */
-.home-care{padding-block:100px 88px;background:var(--home-paper)}
-.home-care-intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,7vw,110px);align-items:start}
-.home-care h2{max-width:600px;font-size:clamp(27px,3.1vw,42px);line-height:1.6;letter-spacing:-.035em;margin:0 0 30px}
-.home-care .home-kicker,.home-sell .home-kicker{margin:0 0 22px;color:var(--home-blue)}
-.home-care-copy{padding-top:40px;max-width:540px}
-.home-care-copy p{font-size:17px;line-height:1.95;color:#526074;margin:0 0 20px}
+.home-care{padding-block:clamp(52px,7vw,96px);background:#f5f7fa}
+.home-care>.container{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);align-items:start;gap:clamp(40px,7vw,110px)}
+.home-care .home-kicker{margin:0 0 20px;color:var(--home-blue);font-size:15px;font-weight:600}
+.home-care h2{font-size:clamp(28px,3vw,42px);line-height:1.45;letter-spacing:-.035em;margin:0 0 20px}
+.home-care-copy{font-size:clamp(18px,1.5vw,21px);line-height:1.65;font-weight:500;color:#25374d;margin:0 0 22px}
+.home-care-list{list-style:none;padding:0;margin:0;border-bottom:1px solid #cbd4de}
+.home-care-list li{display:grid;grid-template-columns:2ch minmax(0,1fr);align-items:baseline;gap:clamp(16px,2vw,28px);border-top:1px solid #cbd4de;padding:22px 0}
+.home-care-number{font:600 16px/1.5 Arial,sans-serif;color:var(--home-blue)}
+.home-care-list p{font-size:clamp(19px,1.8vw,25px);line-height:1.55;font-weight:700;margin:0;text-wrap:pretty}
 .home-tail-link{display:inline-flex;align-items:center;justify-content:space-between;gap:36px;min-height:52px;border-bottom:1px solid #9ba9bd;color:var(--brand-blue);font-size:15px;font-weight:600}
 .home-tail-link>span{font:26px/1 Arial;transition:transform .22s ease}
 .home-tail-link:hover>span{transform:translate(4px,-4px)}
-.home-care-list{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 36px;padding:0;margin:58px 0 0;counter-reset:service}
-.home-care-list li{grid-column:span 2;display:grid;grid-template-columns:28px 1fr 20px;align-items:baseline;gap:14px;border-top:1px solid #cbd1d7;padding:26px 0}
-.home-care-list li:nth-last-child(-n+2){grid-column:span 3}
-.home-care-number{font:12px/1.5 Arial;color:#6a788b}
-.home-care-list p{font-size:16px;line-height:1.8;margin:0;max-width:390px}
-.home-care-check{color:var(--brand-blue);font:22px/1 Arial}
-.home-sell{background:#fff;padding-block:88px}
-.home-sell-inner{display:grid;grid-template-columns:1.1fr 1fr;align-items:stretch;gap:0;background:#0c2348;color:#fff}
-.home-sell-photo{overflow:hidden;min-height:390px}
-.home-sell-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.65,.25,1)}
-.home-sell:hover .home-sell-photo img{transform:scale(1.035)}
-.home-sell-copy{padding:clamp(32px,4vw,64px);align-self:center}
-.home-sell .home-kicker{color:#becce0}
-.home-sell h2{font-size:clamp(26px,2.7vw,36px);line-height:1.65;letter-spacing:-.03em;margin:0 0 20px}
-.home-sell-copy>p:not(.home-kicker){color:#c6d2e3;line-height:1.85;font-size:16px;margin:0 0 30px}
-.home-sell .home-tail-link{color:#fff;border-color:#73839b}
-.home-experience .home-journal{padding-block:0 100px}
+.home-experience .home-journal{padding-block:88px 100px}
 .home-experience .home-journal>div>header{padding-bottom:38px;align-items:center}
 .home-experience .home-journal header h2{font-size:clamp(27px,3.1vw,40px);line-height:1.6}
 .home-experience .home-journal-all{font-size:14px;gap:24px;min-height:52px}
 .home-experience .home-journal-list>a{grid-template-columns:74px minmax(0,1fr) 48px;min-height:132px;padding:28px 0;gap:26px}
 .home-experience .home-journal-list>a:hover{padding-inline:14px;background:#f6f7f9}
-.home-experience .home-journal-number{font:400 26px/1 Arial;color:#91a0b4}
+.home-experience .home-journal-number{font:400 26px/1 Arial;color:#596c85}
 .home-experience .home-journal-list p{font-size:12px;letter-spacing:.035em;margin-bottom:10px;color:#63738b}
 .home-experience .home-journal-list h3{font-family:Auto1,Arial,sans-serif;font-size:clamp(17px,1.6vw,21px);line-height:1.7;max-width:840px;color:var(--home-ink)}
 .home-experience .home-journal-arrow{display:grid;place-items:center;width:46px;height:46px;border:1px solid #ced6e1;border-radius:50%;transition:background .2s,color .2s,transform .2s}
@@ -68,25 +55,21 @@ body:has(.home-experience) .footer-inner>div>a,body:has(.home-experience) .foote
 body:has(.home-experience) .footer-inner a:hover{color:var(--brand-blue)}
 body:has(.home-experience) .footer-bottom{border-color:#d2d9e3;color:#647083;padding-block:24px;line-height:1.8}
 @media(max-width:1000px){
-  .home-care-intro{gap:36px}.home-care-copy{padding-top:36px}
-  .home-care-list{gap:0 28px}.home-care-list li{grid-column:span 3}.home-care-list li:last-child{grid-column:1/-1}
-  .home-sell-photo{min-height:350px}.home-sell-copy{padding:32px}
   body:has(.home-experience) .footer-inner{gap:36px;grid-template-columns:1.1fr 1fr 1fr}
 }
 @media(max-width:760px){
-  .home-care{padding-block:58px 44px}.home-care-intro{grid-template-columns:1fr;gap:26px}.home-care h2{max-width:560px;font-size:30px;margin-bottom:22px}
-  .home-care-copy{padding:0;max-width:600px}.home-care-copy p{font-size:16px;margin-bottom:14px}
-  .home-care-list{margin-top:24px;grid-template-columns:1fr;gap:0}.home-care-list li,.home-care-list li:nth-last-child(-n+2){grid-column:auto;padding-block:22px;gap:12px}.home-care-list p{max-width:none;font-size:15px}
-  .home-sell{padding-block:52px}.home-sell-inner{grid-template-columns:1fr}.home-sell-photo{min-height:0;aspect-ratio:16/9}.home-sell-copy{padding:34px 28px 38px}.home-sell h2{max-width:480px;font-size:29px}.home-sell-copy>p:not(.home-kicker){margin-bottom:22px}
-  .home-experience .home-journal{padding-block:0 60px}.home-experience .home-journal>div>header{display:block;padding-bottom:28px}.home-experience .home-journal-all{margin-top:16px;font-size:13px;min-height:44px}.home-experience .home-journal header h2{font-size:29px}
+  .home-care>.container{grid-template-columns:minmax(0,1fr);gap:32px}
+  .home-care-list li{padding-block:17px}
+  .home-care .home-kicker{font-size:14px}
+
+  .home-experience .home-journal{padding-block:52px 60px}.home-experience .home-journal>div>header{display:block;padding-bottom:28px}.home-experience .home-journal-all{margin-top:16px;font-size:13px;min-height:44px}.home-experience .home-journal header h2{font-size:29px}
   .home-experience .home-journal-list>a{grid-template-columns:24px minmax(0,1fr) 36px;gap:16px;padding-block:24px;min-height:120px}.home-experience .home-journal-number{font-size:15px}.home-experience .home-journal-list h3{font-size:16px}.home-experience .home-journal-arrow{width:36px;height:36px;font-size:20px}.home-experience .home-journal-list>a:hover{padding-inline:0}
   .home-experience .home-finale{padding-block:54px 40px}.home-experience .home-finale-row{display:block;padding-bottom:32px}.home-experience .home-finale h2{font-size:34px}.home-contact-link{margin-top:28px;min-height:56px;font-size:14px}.home-experience .home-finale-bottom{display:block}.home-experience .home-finale-bottom p{max-width:520px}.home-experience .home-finale-bottom a{margin-top:20px;font-size:22px}
   body:has(.home-experience) .newsletter{grid-template-columns:1fr;gap:28px;padding-block:48px}body:has(.home-experience) .newsletter h2{font-size:27px}
   body:has(.home-experience) .footer-inner{grid-template-columns:1fr 1fr;gap:34px 28px;padding-block:44px 30px}body:has(.home-experience) .footer-brand{grid-column:1/-1}body:has(.home-experience) .footer-brand p{max-width:440px;margin-top:18px}body:has(.home-experience) .footer-brand img{width:164px}body:has(.home-experience) .footer-bottom{flex-direction:column;gap:8px}
 }
 @media(max-width:380px){
-  .home-care h2{font-size:26px}.home-sell h2{font-size:25px}.home-sell-copy{padding:28px 22px}.home-tail-link{font-size:13px;gap:20px}
   .home-experience .home-journal header h2{font-size:25px}.home-experience .home-journal-list>a{gap:10px;grid-template-columns:20px minmax(0,1fr) 30px}.home-experience .home-journal-arrow{width:30px;height:30px}.home-experience .home-journal-list h3{font-size:14px}
   .home-experience .home-finale h2{font-size:29px}body:has(.home-experience) .newsletter-input{flex-direction:column;gap:5px}body:has(.home-experience) .footer-inner{grid-template-columns:1fr}body:has(.home-experience) .footer-brand{grid-column:auto}
 }
-@media(prefers-reduced-motion:reduce){.home-sell-photo img,.home-tail-link>span,.home-contact-link,.home-contact-link span,.home-experience .home-journal-arrow{transition:none}.home-sell:hover .home-sell-photo img,.home-tail-link:hover>span,.home-contact-link:hover,.home-contact-link:hover span,.home-journal-list>a:hover .home-journal-arrow{transform:none}}
+@media(prefers-reduced-motion:reduce){.home-tail-link>span,.home-contact-link,.home-contact-link span,.home-experience .home-journal-arrow{transition:none}.home-tail-link:hover>span,.home-contact-link:hover,.home-contact-link:hover span,.home-journal-list>a:hover .home-journal-arrow{transform:none}}

@@ -1,4 +1,4 @@
-const siteUrl = "https://auto1.ge";
+import {sitemapEntries,validSitemapPage,sitemapResponse} from "../../../../lib/seo";
 const pageSize = 1000;
 const coreUrl = process.env.CORE_API_URL ?? "http://127.0.0.1:8080";
 
@@ -16,15 +16,15 @@ export async function GET(_request: Request, context: { params: Promise<{ page: 
     });
     if (!response.ok) return new Response("Vehicle sitemap data is temporarily unavailable.", { status: 503, headers: { "Retry-After": "60" } });
     const result: SitemapPage = await response.json();
-    if (!result || result.page !== page || result.size !== pageSize || !Array.isArray(result.items) || !Number.isSafeInteger(result.total)) {
-      return new Response("Vehicle sitemap data is invalid.", { status: 502 });
+    if (!validSitemapPage(result,page,pageSize)) {
+      return sitemapResponse("Vehicle sitemap data is invalid.",503);
     }
     const entries = result.items.map((item) => {
       if (!item || !/^[a-f0-9-]{36}$/i.test(item.id)) return "";
       const lastmod = Number.isNaN(Date.parse(item.updatedAt)) ? "" : `<lastmod>${new Date(item.updatedAt).toISOString()}</lastmod>`;
-      return `<url><loc>${siteUrl}/details/${encodeURIComponent(item.id)}</loc>${lastmod}</url>`;
+      return sitemapEntries(`/details/${encodeURIComponent(item.id)}`,lastmod);
     }).filter(Boolean).join("");
-    return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries}</urlset>`, {
+    return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${entries}</urlset>`, {
       headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=86400" },
     });
   } catch {

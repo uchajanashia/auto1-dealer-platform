@@ -1,17 +1,47 @@
-import type {Metadata} from "next";
 import Link from "next/link";
-import {getSiteContent} from "../../lib/siteContent";
-import {blogArticlesFromValues} from "../../lib/blog";
+import Image from "next/image";
+import {defaultSiteValues,getSiteContent} from "../../lib/siteContent";
+import {translate} from "../../lib/translations";
+import {getLocale} from "../../lib/requestLocale";
+import {pageMetadata} from "../../lib/pageCopy";
+import {localizedMetadata} from "../../lib/localizedMetadata";
+import {localizedHref} from "../../lib/locale";
+import {jsonLd,siteUrl} from "../../lib/seo";
+import {editorialOrder} from "../../lib/journal/editorial";
+import {getJournal} from "../../lib/journal/read";
+import {summary} from "../../lib/journal/stories";
+import {labels} from "../../lib/journal/labels";
+import {JournalList} from "./JournalList";
 import "./blog.css";
 
-export const metadata:Metadata={title:"AUTO1-ის გზამკვლევი",description:"მანქანის არჩევის, ფოტოებისა და მონაცემების გადამოწმების პრაქტიკული გზამკვლევები.",alternates:{canonical:"/blog"}};
+export async function generateMetadata(){
+  const [locale,[cover]]=await Promise.all([getLocale(),getJournal()]);
+  return localizedMetadata({...pageMetadata("blog",locale),alternates:{canonical:"/blog"},
+    openGraph:{type:"website",images:cover?[{url:siteUrl+cover.image,alt:cover.alt}]:[]}});
+}
 
-export default async function BlogPage(){const {values:c}=await getSiteContent(),blogArticles=blogArticlesFromValues(c);
-  return <section className="container journal">
-    <header className="journal-intro"><p className="eyebrow">AUTO1 / ცოდნა და არჩევანი</p><h1 style={{whiteSpace:"pre-line"}}>{c["blog.title"]}</h1><p>{c["blog.intro"]}</p></header>
-    <div className="journal-grid">{blogArticles.map((article,index)=><article className={`journal-card journal-card-${index+1}`} key={article.slug}>
-      <Link href={`/blog/${article.slug}`} className="journal-card-link"><div className="journal-art" aria-hidden="true"><span>0{index+1}</span><i>{index===0?"AUTO1":index===1?"SEARCH":"VIN"}</i></div><div className="journal-card-copy"><p className="eyebrow">{article.category}</p><h2>{article.title}</h2><p>{article.description}</p><span className="journal-read">წაიკითხე <span aria-hidden="true">↗</span></span></div></Link>
-    </article>)}</div>
-    <aside className="journal-cta"><p>უკვე იცი რას ეძებ?</p><Link className="button" href="/search">მოძებნე ავტომობილი <span aria-hidden="true">→</span></Link></aside>
-  </section>;
+export default async function BlogPage(){
+  const [locale,sourceArticles,{values}]=await Promise.all([getLocale(),getJournal(),getSiteContent()]);
+  const articles=locale==="ru"?sourceArticles:editorialOrder(sourceArticles);
+  const custom=(key:string)=>values[key]!==translate(defaultSiteValues[key],locale)?values[key]:undefined;
+  const t=labels[locale],cover=articles[0];
+  const heading=custom("blog.title")||t.heading,intro=custom("blog.intro");
+  const cards=articles.map(a=>summary(a,locale));
+  const list={"@context":"https://schema.org","@type":"ItemList",name:heading,numberOfItems:cards.length,
+    itemListElement:cards.map((a,i)=>({"@type":"ListItem",position:i+1,name:a.title,url:siteUrl+localizedHref("/blog/"+a.slug,locale)}))};
+  return <div className="journal">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd(list)}}/>
+    {cover?<header className="journal-cover">
+      <Image src={cover.image} fill sizes="100vw" preload alt={cover.alt}/>
+      <div className="container">
+        <h1>AUTO1 <span>{heading}</span></h1>
+        <Link href={localizedHref("/blog/"+cover.slug,locale)}>
+          <h2>{cover.title}</h2>
+          <span className="journal-read">{t.read} <span aria-hidden="true">↗</span></span>
+        </Link>
+      </div>
+    </header>:<h1 className="container">{heading}</h1>}
+    {intro&&<div className="container"><p style={{marginTop:24}}>{intro}</p></div>}
+    <JournalList cards={cards} locale={locale}/>
+  </div>;
 }

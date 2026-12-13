@@ -5,3 +5,13 @@ export const priceLabel=(price:string|null,currency:string|null)=>price!==null&&
 export function safeVideo(value:string|null|undefined):string|null{
   if(!value)return null;try{const url=new URL(value);return ['https:','http:'].includes(url.protocol)&&url.hostname&&!url.username&&!url.password&&/\.(mp4|webm)$/i.test(url.pathname)?value:null;}catch{return null;}
 }
+import type { ElectricSpecifications } from "./vehiclePricing";
+
+const electricFuels = new Set(["electric","electricity","ev","bev","battery electric","battery electric vehicle","electric (bev)","all electric","ელექტრო","ელექტროენერგია"]);
+export function isElectricFuel(value:string|null|undefined){return electricFuels.has(value?.trim().toLowerCase()??"");}
+
+export function electricRangeLabel(specifications:ElectricSpecifications|null|undefined){
+  if(specifications?.rangeKm==null)return "უცნობია";
+  const source=specifications.rangeSource;
+  return `≈${specifications.rangeKm} კმ${source&&source!=="OTHER"?" · "+(source==="MANHEIM"?"Manheim":source):""}`;
+}

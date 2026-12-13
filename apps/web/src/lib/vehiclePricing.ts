@@ -1,5 +1,6 @@
 export type PriceType="UNKNOWN"|"FIXED"|"BUY_NOW"|"CURRENT_BID"|"ESTIMATE";
-export type VehicleSpecifications={vin?:string|null;engine?:string|null;engineDisplacement?:string|null;exteriorColor?:string|null;interiorColor?:string|null;condition?:string|null;conditionGrade?:string|null;cylinders?:number|null;doors?:number|null;driveType?:string|null;features?:string[]};
+export type ElectricSpecifications={rangeKm?:number|null;batteryKwh?:number|null;rangeSource?:"EPA"|"WLTP"|"MANHEIM"|"OTHER"|null;connectors?:string[]};
+export type VehicleSpecifications={vin?:string|null;engine?:string|null;engineDisplacement?:string|null;exteriorColor?:string|null;interiorColor?:string|null;condition?:string|null;conditionGrade?:string|null;cylinders?:number|null;doors?:number|null;driveType?:string|null;features?:string[];electric?:ElectricSpecifications|null};
 export type VehiclePricing={sourcePrice:string|null;currency:string|null;markupFixed:string|null;markupPercent:string|null;inlandTransport:string|null;oceanTransport:string|null;insurance:string|null;customs:string|null;otherFees:string|null;confirmed:boolean;route:string|null;notes:string|null};
 export const costFields=[['sourcePrice','ავტომობილის ღირებულება'],['markupFixed','მომსახურების დანამატი'],['markupPercent','დამატებით, %'],['inlandTransport','შიდა ტრანსპორტირება'],['oceanTransport','საზღვაო ტრანსპორტირება'],['insurance','დაზღვევა'],['customs','განბაჟება / გადასახადები'],['otherFees','სხვა ხარჯები']] as const;
 export type CostKey=typeof costFields[number][0];

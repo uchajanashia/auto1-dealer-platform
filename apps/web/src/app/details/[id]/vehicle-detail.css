@@ -1,0 +1,69 @@
+.vehicle-detail-page{padding-block:16px 64px}
+.vehicle-detail-page.is-electric :is(.vehicle-detail-archived,.vehicle-detail-back,.vehicle-detail-related){color:var(--electric-green)}
+.vehicle-detail-page.is-electric .vehicle-detail-spec-icon{background:var(--electric-light);color:var(--electric-green)}
+.vehicle-detail-page.is-electric .vehicle-detail-actions .button:not(.button-outline){background:var(--electric-green);border-color:var(--electric-green);color:#fff}
+.vehicle-detail-page.is-electric .vehicle-detail-actions .button:not(.button-outline):hover{background:var(--electric-dark)}
+.vehicle-detail-back{gap:6px;color:#465775}
+.vehicle-detail-back svg,.vehicle-detail-disclosure summary svg,.vehicle-detail-related svg{width:18px;height:18px;flex:none}
+.vehicle-detail-heading{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;margin:6px 0 20px}
+.vehicle-detail-heading h1{margin:0;color:#142444;font-size:clamp(23px,3.1vw,42px);font-weight:700;line-height:1.16;overflow-wrap:anywhere}
+.vehicle-detail-archived{flex:none;margin:0;color:var(--brand-blue,#04247c);font-weight:700;font-size:clamp(22px,2.6vw,35px);font-variant-numeric:tabular-nums;line-height:1.15;text-align:right}
+.vehicle-detail-summary .vehicle-contact h2{margin:20px 0 10px;text-align:center;font-size:clamp(20px,2vw,26px);line-height:1.35;color:var(--brand-blue,#04247c)}
+.vehicle-detail-archived{font-size:15px;color:#526178}
+.vehicle-detail-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:start;gap:clamp(18px,3vw,38px)}
+.vehicle-detail-summary{min-width:0;padding:clamp(14px,2vw,24px);border:1px solid #dce4ef;border-radius:18px;background:#fff}
+.vehicle-detail-summary:empty{display:none}
+.vehicle-detail-summary h2,.vehicle-detail-equipment h2{margin:0 0 14px;color:#142444;font-size:clamp(17px,1.7vw,22px);font-weight:700;line-height:1.4}
+.vehicle-detail-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.vehicle-detail-specs>div{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:60px;min-width:0;padding:8px 8px 8px 48px;border-radius:10px;background:#f0f4fa}
+.vehicle-detail-spec-icon{position:absolute;left:8px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#e0e9f9;color:#164183}
+.vehicle-detail-spec-icon svg{width:20px;height:20px}
+.vehicle-detail-specs dt,.vehicle-detail-more-specs dt{font-size:12px;color:#465570;line-height:1.45}
+.vehicle-detail-specs dd,.vehicle-detail-more-specs dd{margin:0;overflow-wrap:anywhere;color:#182a4b;font-size:14px;font-weight:700;line-height:1.45}
+.vehicle-detail-more-specs{margin:11px 0 0}
+.vehicle-detail-more-specs>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid #e5ebf4}
+.vehicle-detail-more-specs dd{font-size:13px;text-align:right}
+.vehicle-detail-page.is-electric .vehicle-contact h2{color:var(--electric-green)}
+.vehicle-detail-actions{display:flex;gap:8px}
+.vehicle-detail-actions .button{flex:1;min-width:0;min-height:44px;padding:8px;font-size:13px;text-align:center;border:1px solid var(--brand-blue,#04247c)}
+.vehicle-detail-actions .button-outline{color:var(--brand-blue,#04247c);background:#fff}
+.vehicle-detail-actions .button-outline:hover{color:var(--brand-blue,#04247c);background:#eaf1fb}
+
+.vehicle-detail-equipment{margin-top:28px}
+.vehicle-detail-equipment ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin:0;padding:0;list-style:none}
+.vehicle-detail-equipment li{display:flex;align-items:center;gap:9px;min-height:48px;padding:7px 10px;border:1px solid #dce9e1;border-radius:10px;background:#f7fbf8;color:#213e2d;font-size:14px;font-weight:600;transition:background-color .18s ease,border-color .18s ease,transform .18s ease}
+.vehicle-equipment-check{display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:8px;background:#d1f1df;color:#08693e}
+.vehicle-equipment-check svg{width:19px;height:19px;stroke-width:2.4}
+@media(hover:hover){.vehicle-detail-equipment li:hover{background:#eaf9ef;border-color:#9bceaf;transform:translateY(-2px)}}
+
+.vehicle-detail-options{margin-top:24px;border-top:1px solid #dce4ef}
+.vehicle-detail-disclosure,.vehicle-detail-related{border-bottom:1px solid #dce4ef}
+.vehicle-detail-disclosure summary,.vehicle-detail-related{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;color:#254265;font-size:14px;font-weight:700}
+.vehicle-detail-disclosure summary{list-style:none;cursor:pointer}
+.vehicle-detail-disclosure summary::-webkit-details-marker{display:none}
+.vehicle-detail-disclosure[open] summary svg{transform:rotate(45deg)}
+.vehicle-detail-disclosure>p{margin:0 0 16px;max-width:74ch;color:#405674;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+.vehicle-detail-disclosure .enquiry-form-section{max-width:640px;margin:0 0 16px}
+
+@media(max-width:900px){.vehicle-detail-grid{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:16px}}
+@media(max-width:800px){
+  .vehicle-detail-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .vehicle-detail-heading{align-items:flex-start;flex-direction:column;gap:6px;margin-bottom:13px}
+  .vehicle-detail-archived{text-align:left}
+  .vehicle-detail-page{padding-block:9px 42px}
+  .vehicle-detail-summary{border-radius:13px}
+}
+@media(max-width:480px){
+  .vehicle-detail-specs>div{padding:8px 6px 8px 39px}
+  .vehicle-detail-spec-icon{left:7px;width:26px;height:26px}
+  .vehicle-detail-spec-icon svg{width:17px;height:17px}
+  .vehicle-detail-specs dd{font-size:13px}
+  .vehicle-detail-equipment ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vehicle-detail-equipment li{font-size:12px;padding:7px 6px;gap:5px;overflow-wrap:anywhere}
+  .vehicle-equipment-check{width:23px;height:23px}
+}
+@media(max-width:360px){
+  .vehicle-detail-specs>div{min-height:78px;padding:35px 8px 7px}
+  .vehicle-detail-spec-icon{top:6px;transform:none}
+}
+@media(prefers-reduced-motion:reduce){.vehicle-detail-equipment li{transition:none;transform:none}}

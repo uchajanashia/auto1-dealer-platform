@@ -1,4 +1,5 @@
 "use client";
+import {LocalizedContent} from "./LocalizedContent";
 
 import { useEffect, useId, useRef, useState } from "react";
 
@@ -71,8 +72,8 @@ export function HomeFilm({ scene, label, priority = false, active = true,media }
     };
   }, [scene, id, active,desktopVideo,mobileVideo,hasVideo,isMobile]);
 
-  return <div className={`home-film${ready ? " is-ready" : ""}`} ref={frame}>
-    <div className="home-film-image" data-home-depth aria-hidden="true">
+  return <LocalizedContent><div className={`home-film${ready ? " is-ready" : ""}`} ref={frame}>
+    <div className="home-film-image" aria-hidden="true">
       {(imageDesktop||imageMobile)&&<picture className={`${!imageDesktop?"no-desktop-image":""} ${!imageMobile?"no-mobile-image":""}`}><source media="(max-width: 700px)" srcSet={imageMobile} />
         <img referrerPolicy="no-referrer" src={imageDesktop||imageMobile} alt="" width="1920" height="1080" loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} />
       </picture>}
@@ -89,5 +90,5 @@ export function HomeFilm({ scene, label, priority = false, active = true,media }
       </button>
       {failed && <span role="status" className="home-film-error">ვიდეო ვერ ჩაიტვირთა</span>}
     </div>}
-  </div>;
+  </div></LocalizedContent>;
 }

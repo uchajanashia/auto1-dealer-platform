@@ -1,0 +1,114 @@
+.auction-countdown {
+  --clock-text: #fff;
+  --clock-muted: #ffedf0;
+  --clock-background: #ab1b2c;
+  --clock-border: #981525;
+  color: var(--clock-text);
+}
+
+.auction-countdown[data-kind="waiting"] {
+  --clock-text: #52300d;
+  --clock-muted: #674018;
+  --clock-background: #fff1d9;
+  --clock-border: #e5c38d;
+}
+
+.vehicle-detail-specs > div.auction-countdown {
+  border: 1px solid var(--clock-border);
+  background: var(--clock-background);
+}
+
+.vehicle-detail-specs > div.auction-countdown { grid-column: 1 / -1; padding: 12px 14px }
+.vehicle-detail-specs .auction-countdown :is(dt, dd) { color: var(--clock-text) }
+.vehicle-detail-specs .auction-countdown dd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+}
+
+.auction-countdown .auction-clock-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--clock-text);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.auction-clock-title svg { width: 16px; height: 16px; flex: none }
+.auction-clock-readout { min-width: 0 }
+.auction-clock-readout strong {
+  display: block;
+  font-family: Arial, "Segoe UI", sans-serif;
+  font-size: clamp(18px, 2vw, 23px);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .015em;
+}
+
+.auction-countdown time {
+  display: grid;
+  justify-items: start;
+  color: var(--clock-muted);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+.auction-clock-stamp { white-space: nowrap }
+.auction-clock-zone { display: inline-flex; align-items: center; gap: 3px }
+.auction-clock-zone svg { width: 13px; height: 13px; flex: none }
+.auction-clock-window { display: block; color: var(--clock-muted); font-size: 11px; font-weight: 550 }
+.auction-countdown[data-kind="waiting"] .auction-clock-title { margin-bottom: 6px }
+.auction-countdown .auction-clock-help {
+  flex-basis: 100%;
+  margin: 3px 0 0;
+  color: var(--clock-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.auction-countdown-compact {
+  position: absolute;
+  z-index: 2;
+  top: 7px;
+  left: 7px;
+  max-width: calc(100% - 14px);
+}
+
+.auction-countdown-compact[data-kind="active"] {
+  top: 6px;
+  left: 6px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: var(--brand-red, #e10032);
+  color: #fff;
+  font: 700 15px/1.3 Arial, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  pointer-events: none;
+}
+
+.auction-countdown-compact[data-kind="active"] strong { font-weight: inherit }
+.auction-countdown-compact .auction-days,
+.auction-countdown-compact .auction-hms { white-space: nowrap }
+.vehicle-media:has(.video-play) .auction-countdown-compact { max-width: calc(100% - 62px) }
+.vehicle-media.is-playing .auction-countdown-compact { display: none }
+
+@media (min-width: 340px) and (max-width: 440px) {
+  .auction-countdown-compact[data-kind="active"] {
+    padding-inline: 4px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 440px) {
+  .vehicle-detail-specs > div.auction-countdown { padding: 9px 10px }
+  .vehicle-detail-specs .auction-countdown dd { gap: 5px 10px }
+}

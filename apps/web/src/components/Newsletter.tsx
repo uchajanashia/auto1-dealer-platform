@@ -1,4 +1,5 @@
 "use client";
+import {LocalizedContent} from "./LocalizedContent";
 import {useState} from "react";
 export function Newsletter({title="გსურს გამოწერა?",description="გამოწერის გააქტიურებით შენ მიიღებ შეტყობინებას ყოველ ახალდადებულ განცხადებაზე"}:{title?:string;description?:string}){
   const [busy,setBusy]=useState(false),[done,setDone]=useState(false),[error,setError]=useState("");
@@ -11,7 +12,7 @@ export function Newsletter({title="გსურს გამოწერა?",de
       if((await result.json()).state!=="RECEIVED")throw new Error();form.reset();setDone(true);
     }catch{setError("მოთხოვნა ვერ დადასტურდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.");}finally{setBusy(false);}
   }
-  return <section className="newsletter container" aria-labelledby="newsletter-heading"><div><h2 id="newsletter-heading">{title}</h2><p>{description}</p><small>ამ ეტაპზე ვიღებთ გამოწერის მოთხოვნებს. შეტყობინებების გაგზავნა ჯერ არ არის ჩართული.</small></div>
+  return <LocalizedContent><section className="newsletter container" aria-labelledby="newsletter-heading"><div><h2 id="newsletter-heading">{title}</h2><p>{description}</p><small>ამ ეტაპზე ვიღებთ გამოწერის მოთხოვნებს. შეტყობინებების გაგზავნა ჯერ არ არის ჩართული.</small></div>
     {done?<p className="newsletter-received" role="status">გამოწერის მოთხოვნა მიღებულია.</p>:<form onSubmit={submit}><fieldset disabled={busy}><legend className="enquiry-sr">გამოწერის მოთხოვნა</legend><label htmlFor="newsletter-email">თქვენი ელ-ფოსტა</label><div className="newsletter-input"><input id="newsletter-email" name="email" type="email" autoComplete="email" maxLength={254} required placeholder="name@example.com"/><button className="button" type="submit" disabled={busy}>{busy?"იგზავნება…":"გამოწერა"}</button></div><label className="newsletter-consent"><input name="consent" type="checkbox" required/>ვეთანხმები სიახლეების მისაღებად ელფოსტის შენახვას.</label></fieldset>{error&&<p role="alert">{error}</p>}</form>}
-  </section>;
+  </section></LocalizedContent>;
 }

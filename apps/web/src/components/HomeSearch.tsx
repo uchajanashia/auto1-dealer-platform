@@ -1,4 +1,5 @@
 "use client";
+import {LocalizedContent} from "./LocalizedContent";
 import { MakePicker } from "./MakePicker";
 import { SelectPicker } from "./SelectPicker";
 import Form from "next/form";
@@ -13,7 +14,7 @@ export function HomeSearch({options}:{options:CatalogOptions|null}){
   const thisYear=new Date().getUTCFullYear();
   const years=Array.from({length:thisYear+1-1980+1},(_,index)=>String(thisYear+1-index));
   const choices=(values:string[]|undefined)=>(values??[]).map(value=>({value,label:value}));
-  return <section className="quick-search compact-home-search container" aria-label="ავტომობილის ძიება"><Form action="/search">
+  return <LocalizedContent><section className="quick-search compact-home-search container" aria-label="ავტომობილის ძიება"><Form action="/search">
     <div className="quick-search-title"><h2>როგორ ავტომობილს ეძებ?</h2></div>
     <input type="hidden" name="currency" value={price.min||price.max?"USD":""}/>
     <div className="quick-search-grid">
@@ -35,5 +36,5 @@ export function HomeSearch({options}:{options:CatalogOptions|null}){
       <label>გარბენი — მაქს. კმ<input name="mileageMax" type="number" inputMode="numeric" min="0" max="2147483647" step="1" placeholder="ნებისმიერი"/></label>
     </div></details>
     <div className="home-search-actions"><button className="button" type="submit">მოძებნე ავტომობილი <span aria-hidden="true">→</span></button></div>
-  </Form></section>;
+  </Form></section></LocalizedContent>;
 }

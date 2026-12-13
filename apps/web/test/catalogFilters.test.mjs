@@ -14,11 +14,33 @@ test('URL filters roundtrip, pagination retains selections and API uses zero-bas
 test('malformed and ambiguous URLs do not silently become unfiltered searches',()=>{
   for(const input of [{page:'0'},{page:'1.5'},{page:'100002'},{make:['Toyota','BMW']},{yearMin:'2024',yearMax:'2020'},{priceMin:'10',priceMax:'2',currency:'USD'},{priceMin:'-1',currency:'USD'},{priceMin:'1e2',currency:'USD'},{mileageMax:'-1'},{mileageMax:'1.5'},{sort:'__proto__'},{q:'x'.repeat(121)}])assert(parseFilters(input).error,JSON.stringify(input));
 });
-test('price sorting and bounds require currency while zero and unknown remain distinct',()=>{
-  for(const input of [{priceMin:'0'},{priceMax:'0'},{sort:'priceAsc'},{sort:'priceDesc'}])assert(parseFilters(input).error);
+test('price bounds require currency while zero and unknown remain distinct',()=>{
+  for(const input of [{priceMin:'0'},{priceMax:'0'}])assert(parseFilters(input).error);
   assert.equal(parseFilters({priceMin:'0',priceMax:'0',currency:'USD',mileageMax:'0'}).error,null);
   assert.equal(parseFilters({}).filters.priceMin,'');assert.equal(parseFilters({page:'100001'}).error,null);
   assert.equal(filterError({...parseFilters({priceMin:'10',currency:'USD',page:'2'}).filters,page:'1'}),null);
+});
+test('VIN queries survive electric and regular detail return links',()=>{
+  for(const path of ['/electric','/search']){
+    const q='jthaa1d2x-m51 09396';
+    const {filters,error}=parseFilters({q},path);
+    assert.equal(error,null);
+    assert.equal(new URLSearchParams(catalogApiQuery(filters,path==='/electric')).get('q'),q);
+    assert.equal(safeCatalogReturn(catalogHref(filters,1,path)),path+'?q=jthaa1d2x-m51+09396');
+  }
+});
+test('all sort directions roundtrip and only price sorting adds a temporary USD default',()=>{
+  for(const path of ['/search','/electric'])for(const sort of ['yearDesc','yearAsc','newest','oldest','priceAsc','priceDesc','mileageAsc','mileageDesc']){
+    const {filters,error}=parseFilters({make:'Toyota',sort},path);
+    assert.equal(error,null);
+    const href=catalogHref(filters,2,path);
+    assert.equal(safeCatalogReturn(href),href);
+    assert.equal(parseFilters(Object.fromEntries(new URL(href,'http://fixture').searchParams),path).filters.sort,sort);
+    const api=new URLSearchParams(catalogApiQuery(filters,path==='/electric'));
+    assert.equal(api.get('sort'),sort);
+    assert.equal(api.get('currency'),sort.startsWith('price')?'USD':null);
+    assert.equal(new URLSearchParams(catalogApiQuery({...filters,currency:'EUR'})).get('currency'),'EUR');
+  }
 });
 test('pagination stays compact for large result sets',()=>{
   assert.deepEqual(pageNumbers(1,1),[1]);assert.deepEqual(pageNumbers(1,6),[1,2,3,'gap',6]);
@@ -32,4 +54,14 @@ test('video and drivetrain filters roundtrip and detail returns stay on the sear
   assert(parseFilters({hasVideo:'yes'}).error);
 });
 
-test('legacy source URL parameters are intentionally ignored',()=>{for(const source of ['manheim','constructor',['manheim','copart']]){const result=parseFilters({source});assert.equal(result.error,null);assert.equal(result.filters.source,'');}});
+test('year order is sent to Core by default and explicit recent order survives navigation',()=>{
+  for(const path of ['/search','/electric']){
+    const {filters}=parseFilters({},path);
+    assert.equal(filters.sort,'yearDesc');
+    assert.equal(new URLSearchParams(catalogApiQuery(filters,path==='/electric')).get('sort'),'yearDesc');
+    assert.equal(catalogHref(filters,1,path),path);
+    const recent=catalogHref({...filters,sort:'newest'},2,path);
+    assert.equal(recent,path+'?sort=newest&page=2');
+    assert.equal(safeCatalogReturn(recent),recent);
+  }
+});

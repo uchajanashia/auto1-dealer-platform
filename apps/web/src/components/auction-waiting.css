@@ -1,0 +1,60 @@
+.vehicle-media .auction-countdown-compact[data-kind="waiting"] {
+  padding: 0;
+  border-radius: 5px;
+  color: #201b04;
+  background: #ffdf18;
+  pointer-events: auto;
+}
+
+.auction-waiting-trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 26px;
+  max-width: 100%;
+  padding: 2px 5px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: 700 13px/1.25 Arial, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+/* Enlarge the tap area without covering more of the photo. */
+.auction-waiting-trigger::before {
+  content: "";
+  position: absolute;
+  inset: -7px -3px -11px;
+}
+
+.auction-waiting-trigger svg { flex: none; width: 13px; height: 13px }
+.auction-waiting-trigger:focus-visible { outline: 2px solid #12348a; box-shadow: 0 0 0 4px white }
+
+/* The transparent padding keeps the pointer over the tooltip on its way from the badge. */
+.auction-waiting-tip {
+  position: fixed;
+  z-index: 1100;
+  width: min(316px, calc(100vw - 16px));
+  padding-block: 6px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #172337;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.auction-waiting-tip > div {
+  padding: 12px 14px;
+  border: 1px solid #d5dbe2;
+  border-radius: 9px;
+  background: white;
+  box-shadow: 0 2px 6px #081c3633;
+}
+
+.auction-waiting-tip strong { font-size: 14px }
+.auction-waiting-tip p { margin: 6px 0 9px; padding-bottom: 10px; border-bottom: 1px solid #e1e6ed }
+.auction-waiting-tip time { display: block; margin-top: 2px; font-weight: 600; font-variant-numeric: tabular-nums }

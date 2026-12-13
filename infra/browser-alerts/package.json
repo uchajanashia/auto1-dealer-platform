@@ -1,0 +1,1 @@
+{"name":"auto1-browser-alerts","private":true,"type":"module","scripts":{"test":"node --test alerts.test.mjs worker.test.mjs","start":"node server.mjs"},"engines":{"node":">=22.13.0"},"dependencies":{"web-push":"3.6.7"}}

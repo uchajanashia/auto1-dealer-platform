@@ -44,7 +44,6 @@
   "home.makes.enabled": "true",
   "home.journey.enabled": "true",
   "home.services.enabled": "true",
-  "home.sell.enabled": "true",
   "home.journal.enabled": "true",
   "home.finale.enabled": "true",
   "home.hero.title.enabled": "true",
@@ -154,5 +153,19 @@
   "media.performance.video.enabled": "true",
   "media.discover.video.enabled": "true",
   "media.compare.video.enabled": "true",
-  "media.consult.video.enabled": "true"
+  "media.consult.video.enabled": "true",
+  "home.delivery.title": "ამერიკიდან შენს სახლამდე",
+  "home.delivery.1.title": "ჩვენი პარტნიორი Lion Trans",
+  "home.delivery.1.text": "Lion Trans-ის ფართო ქსელი გვეხმარება, შენი ავტომობილი ამერიკიდან საქართველოში უსაფრთხოდ და ხელსაყრელ ფასად ჩამოვიყვანოთ.",
+  "home.delivery.2.title": "გადაზიდვას AUTO1 მართავს",
+  "home.delivery.2.text": "საბუთებს ჩვენ ვამზადებთ. გზაში გატყობინებთ, სად არის შენი ავტომობილი და როდის ჩამოვა.",
+  "home.delivery.3.title": "ავტომობილს სახლში გაბარებთ",
+  "home.delivery.3.text": "შენ ირჩევ დროსა და მისამართს. მიწოდებას წინასწარ ვგეგმავთ, რომ ჩამოსული ავტომობილი სწრაფად ჩაიბარო სახლთან.",
+  "home.benefits.title": "ერთი დილერი მთელი გზის განმავლობაში",
+  "home.benefits.intro": "შენს დილერთან ერთად ირჩევ ავტომობილს და წინასწარ ითვლი ხარჯებს. შეძენას, საბუთებსა და მიწოდებას AUTO1 აგვარებს.",
+  "home.benefits.1": "შენს ბიუჯეტზე მორგებული არჩევანი",
+  "home.benefits.2": "ავტომობილის ისტორიის შემოწმება",
+  "home.benefits.3": "ხარჯების წინასწარი გათვლა",
+  "home.benefits.4": "სანდო გადაზიდვა Lion Trans-თან ერთად",
+  "home.benefits.5": "მიწოდება შენს მისამართზე"
 }

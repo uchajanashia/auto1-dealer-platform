@@ -1,0 +1,202 @@
+[
+  {
+    "id": "bmw",
+    "name": "BMW USA",
+    "market": "US",
+    "kind": "models",
+    "index": "https://newsroom.bmwgroup.com/americas/en-us/",
+    "path": "/americas/[a-z0-9-]{15,}/"
+  },
+  {
+    "id": "mercedes",
+    "name": "Mercedes-Benz USA",
+    "market": "US",
+    "kind": "models",
+    "index": "https://media.mbusa.com/",
+    "path": "/news/[a-z0-9-]{10,}/?"
+  },
+  {
+    "id": "honda",
+    "name": "Honda USA",
+    "market": "US",
+    "kind": "models",
+    "index": "https://hondanews.com/en-US/honda-automobiles",
+    "path": "/en-US/honda-automobiles/releases/[a-zA-Z0-9-]{10,}/?"
+  },
+  {
+    "id": "nissan",
+    "name": "Nissan USA",
+    "market": "US",
+    "kind": "models",
+    "index": "https://usa.nissannews.com/en-US",
+    "path": "/en-US/releases/[a-zA-Z0-9-]{10,}/?"
+  },
+  {
+    "id": "audi",
+    "name": "Audi MediaCenter",
+    "market": "Global",
+    "kind": "models",
+    "index": "https://www.audi.com/en/media-releases",
+    "path": "/en/media-releases/[a-z0-9-]{10,}"
+  },
+  {
+    "id": "mazda",
+    "name": "Mazda USA",
+    "market": "US",
+    "kind": "models",
+    "index": "https://news.mazdausa.com/news-releases?pagetemplate=rss",
+    "path": "/20[0-9]{2}-[A-Za-z0-9-]{10,}"
+  },
+  {
+    "id": "iaa",
+    "name": "IAA",
+    "market": "US",
+    "kind": "auction",
+    "index": "https://www.iaai.com/Marketing/Buying-Services",
+    "path": "/[Mm]arketing/(?:iaa-engine-start-video|iaa-interact|auctionnow|buyer-app)/?"
+  },
+  {
+    "id": "carwow",
+    "name": "Carwow",
+    "market": "UK",
+    "kind": "guide",
+    "index": "https://www.carwow.co.uk/editorial/buying-a-car/buying-used-cars",
+    "path": "/used-cars/guides/[a-z0-9-]{7,}/?"
+  },
+  {
+    "id": "autotraderuk",
+    "name": "Autotrader UK",
+    "market": "UK",
+    "kind": "guide",
+    "index": "https://www.autotrader.co.uk/cars/guides",
+    "path": "/content/(?:features|advice)/[a-z0-9-]{8,}/?"
+  },
+  {
+    "id": "forward",
+    "name": "BE FORWARD",
+    "market": "Japan",
+    "kind": "guide",
+    "index": "https://blog.beforward.jp/category/car-comparison",
+    "path": "/(?:car-comparison|car-information|car-talk|pros-cons)/[a-z0-9-]{8,}\\.html"
+  },
+  {
+    "id": "caranddriver",
+    "name": "Car and Driver",
+    "market": "US",
+    "kind": "guide",
+    "index": "https://www.caranddriver.com/shopping-advice/",
+    "path": "/shopping-advice/[ag][0-9]+/[a-z0-9-]{8,}/?"
+  },
+  {
+    "id": "evans",
+    "name": "Evans Halshaw",
+    "market": "UK",
+    "kind": "guide",
+    "index": "https://www.evanshalshaw.com/blog/",
+    "path": "/blog/[a-z0-9-]{10,}/?"
+  },
+  {
+    "id": "autotraderca",
+    "name": "AutoTrader Canada",
+    "market": "Canada",
+    "kind": "guide",
+    "index": "https://www.autotrader.ca/editorial/",
+    "path": "/editorial/(?:expert-reviews|car-buying-tips)/[a-z0-9/-]{12,}"
+  },
+  {
+    "id": "carsguide",
+    "name": "CarsGuide",
+    "market": "Australia",
+    "kind": "guide",
+    "index": "https://www.carsguide.com.au/car-advice",
+    "path": "/car-advice/[a-z0-9-]{10,}"
+  },
+  {
+    "id": "carsales",
+    "name": "carsales",
+    "market": "Australia",
+    "kind": "guide",
+    "index": "https://www.carsales.com.au/editorial/car-advice/",
+    "path": "/editorial/details/[a-z0-9-]{10,}/?"
+  },
+  {
+    "id": "bscb",
+    "name": "Best Selling Cars Blog",
+    "market": "Global",
+    "kind": "market",
+    "index": "https://bestsellingcarsblog.com/",
+    "path": "/20[0-9]{2}/[01][0-9]/[a-z0-9-]{10,}/"
+  },
+  {
+    "id": "caronsale",
+    "name": "CarOnSale",
+    "market": "Europe",
+    "kind": "dealer",
+    "index": "https://www.caronsale.com/en/blog",
+    "path": "/en/blog/[a-z0-9-]{10,}/?"
+  },
+  {
+    "id": "authority",
+    "name": "Dealer Authority",
+    "market": "US",
+    "kind": "dealer",
+    "index": "https://dealerauthority.com/blog/",
+    "path": "/[a-z0-9-]{15,}/"
+  },
+  {
+    "id": "cdg",
+    "name": "Car Dealership Guy",
+    "market": "US",
+    "kind": "dealer",
+    "index": "https://news.dealershipguy.com/",
+    "path": "/p/[a-z0-9-]{12,}/?"
+  },
+  {
+    "id": "acv",
+    "name": "ACV Auctions",
+    "market": "US",
+    "kind": "auction",
+    "index": "https://www.acvauctions.com/blog",
+    "path": "/blog/[a-z0-9-]{10,}/?"
+  },
+  {
+    "id": "truecar",
+    "name": "TrueCar",
+    "market": "US",
+    "kind": "guide",
+    "index": "https://www.truecar.com/blog/",
+    "path": "/blog/[a-z0-9-]{10,}/"
+  },
+  {
+    "id": "carused",
+    "name": "Carused.jp",
+    "market": "Japan",
+    "kind": "guide",
+    "index": "https://carused.jp/blog/",
+    "path": "/blog/[a-z0-9-]{16,}/"
+  },
+  {
+    "id": "cinch",
+    "name": "cinch",
+    "market": "UK",
+    "kind": "guide",
+    "index": "https://www.cinch.co.uk/guides",
+    "path": "/guides/(?:choosing-a-car|buying-a-car|car-maintenance)/[a-z0-9-]{8,}/?"
+  },
+  {
+    "id": "carbuyer",
+    "name": "Carbuyer",
+    "market": "UK",
+    "kind": "guide",
+    "index": "https://www.carbuyer.co.uk/tips-and-advice",
+    "path": "/tips-and-advice/(?:[0-9]+/)?[a-z0-9-]{12,}/?"
+  },
+  {
+    "id": "cars24",
+    "name": "CARS24",
+    "market": "India",
+    "kind": "guide",
+    "index": "https://www.cars24.com/article/",
+    "path": "/article/[a-z0-9-]{10,}/"
+  }
+]
