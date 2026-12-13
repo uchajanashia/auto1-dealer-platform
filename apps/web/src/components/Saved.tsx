@@ -8,7 +8,9 @@ import {analyticsConsent,consentEvent} from "../lib/browserAnalytics";
 import {decodeSearch,detailLink,labelOf,readSaved,recentKey,savedKey,savedSearch,writeSaved,type Saved} from "../lib/saved";
 import type {CatalogFilters,CatalogPath} from "../lib/catalogFilters";
 import {Matches,type Match} from "./Matches";
-import {PushControls,syncIfEnabled} from "./PushControls";
+import {syncIfEnabled} from "./PushControls";
+import {AppTools} from "./AppTools";
+import {appStart} from "../lib/saved";
 
 function useText(){
  const locale=useLocale();
@@ -42,6 +44,7 @@ function Toggle({href,label,remove=false}:{href:string;label:string;remove?:bool
  return <div className="save-controls"><button className="save-button" type="button" onClick={toggle} aria-pressed={remove?undefined:exists}>
  {remove?t("წაშლა","Remove","Убрать"):exists?t("✓ შენახულია","✓ Saved","✓ Сохранено"):detailLink(href)?t("♡ შეინახე მანქანა","♡ Save car","♡ Сохранить авто"):t("+ შეინახე ძიება","+ Save search","+ Сохранить поиск")}</button>
  {!remove&&<Link className="saved-link" href={localizedHref("/saved",locale)}>{t("შენახული","Saved","Сохранённое")} ↗</Link>}
+ {exists&&!remove&&!detailLink(href)&&<Link className="saved-link" href={localizedHref("/saved?match="+saved.filter(x=>decodeSearch(x.href)).findIndex(x=>x.href===href)+"#app",locale)}>{t("აპი და შეტყობინებები","App and alerts","Приложение и уведомления")} ↗</Link>}
  {error&&<span role="alert">{error}</span>}</div>;
 }
 export function SaveSearch({filters,path}:{filters:CatalogFilters;path:CatalogPath}){
@@ -81,13 +84,16 @@ export function SavedList(){
  const rows=useEntries(savedKey),locale=useLocale(),t=useText(),query=useSearchParams();
  const searches=rows.filter(row=>decodeSearch(row.href)),cars=rows.filter(row=>detailLink(row.href));
  const [selected,select]=useState("");
+ const launching=query.get("launch")==="1";
+ useEffect(()=>{if(launching)window.location.replace(appStart());},[launching]);
+ if(launching)return <p className="container" role="status">{t("ვხსნით ძიებას…","Opening search…","Открываем поиск…")}</p>;
  const active=searches.find(e=>e.href===selected)||searches[Number(query.get("match"))]||searches[0];
  return <section className="container saved-page"><div className="discover-head"><h1>{t("შენახული","Saved","Сохранённое")}</h1>
  <Link href={localizedHref("/search",locale)} className="discover-action">{t("მანქანის ძიება","Find cars","Найти авто")} ↗</Link></div>
- <p>{t("მანქანები და ძიებები ამ ბრაუზერში ინახება. შეტყობინებები ცალკე შეგიძლია ჩართო.","Cars and searches are saved in this browser. Notifications are optional.","Машины и поиски хранятся в этом браузере. Уведомления можно включить отдельно.")}</p>
+ <p>{t("მანქანები და ძიებები ამ მოწყობილობაზე ინახება. ახალი მანქანების შეტყობინებებისთვის შეინახე ძიება.","Cars and searches are saved in this browser. Notifications are optional.","Машины и поиски хранятся в этом браузере. Уведомления можно включить отдельно.")}</p>
  {!rows.length&&<p className="saved-empty">{t("მანქანის გვერდზე ან ძიების შედეგებში დააჭირე შენახვას.","Save a vehicle or a filtered search to see it here.","Сохраните автомобиль или поиск по фильтрам.")}</p>}
  {!!cars.length&&<><h2>{t("მანქანები","Cars","Автомобили")}</h2>{cars.map(row=><div className="saved-row" key={row.href}><Link href={localizedHref(row.href,locale)} prefetch={false}>{row.label} ↗</Link><Toggle {...row} remove/></div>)}</>}
  {!!searches.length&&<><h2>{t("შენახული ძიებები","Saved searches","Сохранённые поиски")}</h2>{searches.map(row=><div className="saved-row" key={row.href}><button type="button" aria-pressed={active?.href===row.href} onClick={()=>select(row.href)}>{row.label}</button><Toggle {...row} remove/></div>)}</>}
- <PushControls count={searches.length}/>
+ <AppTools searches={searches} active={active}/>
  {active&&<Preview entry={active} key={active.href}/>}</section>;
 }

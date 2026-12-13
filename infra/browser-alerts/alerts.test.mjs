@@ -23,6 +23,15 @@ test("200 subscribers share one query and each get one combined notification per
  assert.equal(await q.sendOne(()=>{},4*hour),false);
  assert.equal(await q.sendOne(()=>{},26*hour),true);
 });
+test("new devices cannot receive a result from a check already in progress",async t=>{
+ const q=openQueue();t.after(q.close);
+ q.replace(rule(1),0);
+ await q.scan(()=>["first"],0);
+ await q.scan(()=>{q.replace(rule(2),hour+1);return ["new","first"];},hour);
+ assert.deepEqual(q.counts(),[2,1,2,1]);
+ await q.sendOne(s=>assert.equal(s.endpoint,rule(1).subscription.endpoint),hour+2);
+ assert.equal(await q.sendOne(()=>{},hour+3),false);
+});
 test("EV and ordinary searches are combined and the matching index is sent",async t=>{
  const q=openQueue();t.after(q.close);
  const ev="make=Tesla&sort=newest&electric=true&page=0&size=24";

@@ -4,8 +4,9 @@ import {createHash} from "node:crypto";
 const day=86400000;
 const hash=s=>createHash("sha256").update(s).digest("hex");
 function validate(sub){
+ if(typeof sub?.endpoint!=="string"||typeof sub.keys?.p256dh!=="string"||typeof sub.keys.auth!=="string")throw Error("invalid subscription");
  const target=new URL(sub.endpoint);
- if(target.protocol!=="https:"||target.port||target.username||target.password||target.hash||target.pathname==="/"||
+ if(target.href!==sub.endpoint||target.protocol!=="https:"||target.port||target.username||target.password||target.hash||target.pathname==="/"||
     !/^(?:fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|(?:[a-z0-9-]+\.)?push\.apple\.com|(?:[a-z0-9-]+\.)?notify\.windows\.com)$/.test(target.hostname)
     ||sub.endpoint.length>2048||!/^[\w-]{87}$/.test(sub.keys.p256dh)||!/^[\w-]{22}$/.test(sub.keys.auth))throw Error("invalid subscription");
 }
@@ -34,6 +35,7 @@ export function openQueue(filename=":memory:"){
   if(old&&old.subscription!==data)throw Error("mismatch");
   atomic(()=>{
    const previous=sql("SELECT query FROM watch WHERE device=?").all(id);
+   if(rules.length&&!old&&sql("SELECT count(*) n FROM device").get().n>=20000)throw Error("capacity");
    if(!rules.length)sql("DELETE FROM device WHERE id=?").run(id);
    else{
     sql("INSERT INTO device(id,subscription,locale,updated) VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET locale=excluded.locale,updated=excluded.updated").run(id,data,locale,now);
@@ -61,7 +63,7 @@ export function openQueue(filename=":memory:"){
   const changed=prior!==null&&ids.length>0&&boundary!==0;
   const seen=[...new Set([...ids,...(prior??[])])].slice(0,96);
   atomic(()=>{
-   if(changed)sql("UPDATE watch SET pending=1 WHERE query=?").run(row.query);
+   if(changed)sql("UPDATE watch SET pending=1 WHERE query=? AND EXISTS (SELECT 1 FROM device d WHERE d.id=watch.device AND d.updated<=?)").run(row.query,now);
    sql("UPDATE rule SET next=?,latest=? WHERE query=?").run(now+3600000,JSON.stringify(seen),row.query);
   });
   return true;

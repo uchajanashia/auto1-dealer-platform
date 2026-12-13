@@ -1,0 +1,22 @@
+.a1-tools,.a1-nudge{color:var(--navy-dark);font-size:15px;line-height:1.6;text-align:left}
+.a1-tools{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0;scroll-margin-top:110px}
+.a1-tools>div,.a1-tools>.discover-alert{padding:clamp(18px,2.3vw,32px);background:#f3f7fe;border:1px solid #dce5f6;border-radius:16px;margin:0;min-width:0}
+.a1-tools strong,.a1-nudge strong{display:block;font-size:17px;line-height:1.5}
+.a1-tools p,.a1-nudge p{font-size:14px;margin:8px 0;line-height:1.65;color:#415674}
+.a1-tools [role=alert]{color:#ad2b29}
+.a1-tools [role=status]{color:#15499e}
+.a1-action{font:inherit;font-weight:600;display:inline-flex;align-items:center;justify-content:center;line-height:1.45;font-size:14px;max-width:100%;min-height:44px;border:1px solid var(--brand-blue);border-radius:9px;text-align:center;padding:10px 15px;margin:6px 0;color:white;background:var(--brand-blue);cursor:pointer;overflow-wrap:anywhere}
+.a1-action.secondary{color:var(--brand-blue);background:white;border-color:#a7bce5}
+.a1-action:hover{filter:brightness(.94)}
+.a1-action:disabled{opacity:.55;cursor:default}
+.a1-nudge{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));right:20px;z-index:90;background:white;border:1px solid #dce5f6;border-radius:18px;padding:20px 22px 14px;width:min(384px,calc(100vw - 40px));box-shadow:0 14px 65px #081e4c35;max-height:75dvh;overflow:auto}
+.a1-nudge strong{padding-right:30px}
+.a1-dismiss{position:absolute;right:6px;top:6px;border:0;background:transparent;font-size:26px;color:#345179;cursor:pointer;width:44px;height:44px}
+.a1-nudge>a{font-size:13px;font-weight:600;color:var(--brand-blue);display:inline-flex;align-items:center;min-height:40px}
+body:has(.analytics-consent,dialog[open],.header-menu[open]) .a1-nudge{display:none}
+@media(max-width:760px){
+ .a1-tools{grid-template-columns:1fr;gap:12px}
+ .a1-nudge{width:calc(100vw - 24px);right:12px;bottom:max(12px,env(safe-area-inset-bottom));padding:16px 18px 10px}
+ .a1-action{width:100%}
+ .a1-nudge>a{width:100%;justify-content:center}
+}

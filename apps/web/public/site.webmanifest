@@ -32,5 +32,9 @@
   "theme_color": "#04247B",
   "background_color": "#04247B",
   "display": "standalone",
-  "start_url": "/"
+  "start_url": "/saved?launch=1",
+  "shortcuts": [
+    {"name":"შენახული","url":"/saved"},
+    {"name":"მანქანის ძიება","url":"/search"}
+  ]
 }

@@ -1,3 +1,4 @@
+import {isLocale,localizedHref,type Locale} from "./locale";
 import {catalogHref,defaultSort,parseFilters,type CatalogFilters,type CatalogPath} from "./catalogFilters";
 
 export const recentKey="auto1-recent-searches-v1",savedKey="auto1-saved-v1";
@@ -34,7 +35,31 @@ export function readSaved(key:string):Saved[]{
   return valid;
  }catch{return [];}
 }
+const launchKey="auto1-app-filter-v1";
+export function appFilter():{href:string;locale:Locale}|null{
+ try{
+  const pin=JSON.parse(localStorage.getItem(launchKey)??"null");
+  if(!pin||!isLocale(pin.locale)||!decodeSearch(pin.href)||!readSaved(savedKey).some(row=>row.href===pin.href))return null;
+  return {href:pin.href,locale:pin.locale};
+ }catch{return null;}
+}
+export function appStart(){
+ const pin=appFilter();
+ return pin?localizedHref(pin.href,pin.locale):"/search";
+}
+export function chooseAppFilter(href:string,locale:Locale){
+ try{
+  if(!href)localStorage.removeItem(launchKey);
+  else{
+   if(!decodeSearch(href)||!readSaved(savedKey).some(row=>row.href===href))return false;
+   localStorage.setItem(launchKey,JSON.stringify({href,locale}));
+  }
+  window.dispatchEvent(new Event("auto1-saved-changed"));
+  return true;
+ }catch{return false;}
+}
 export function writeSaved(key:string,items:Saved[]){
  try{if(items.length)localStorage.setItem(key,JSON.stringify(items));else localStorage.removeItem(key);
+ if(key===savedKey&&!appFilter())localStorage.removeItem(launchKey);
  window.dispatchEvent(new Event("auto1-saved-changed"));return true;}catch{return false;}
 }
